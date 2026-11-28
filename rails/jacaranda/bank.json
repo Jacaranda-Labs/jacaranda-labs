@@ -148,5 +148,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-pinterest.png"
+ },
+ {
+  "kind": "value",
+  "work": "rocket-man",
+  "id": "work-rocket-man",
+  "kicker": "FREE TO READ · ESSAY",
+  "headline": "The Rocket Man Reckoning",
+  "card_body": "How China mocked Elon Musk — and why they are now panicking",
+  "text": "The Rocket Man Reckoning: How China mocked Elon Musk — and why they are now panicking. Free to read, no signup.\n\nhttps://jacaranda-labs.pages.dev/read/the-rocket-man-reckoning.html",
+  "link": "https://jacaranda-labs.pages.dev/read/the-rocket-man-reckoning.html",
+  "tags": [
+   "writing",
+   "buildinpublic"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-rocket-man.png"
  }
 ]
