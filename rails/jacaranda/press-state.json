@@ -15,9 +15,10 @@
   "open",
   "work-sovereign-micro-enterprise",
   "venture-attestos",
-  "work-intelligence"
+  "work-intelligence",
+  "work-custody"
  ],
- "last_at": "2026-11-27T14:57:11.813462Z",
+ "last_at": "2026-11-28T21:47:56.813983Z",
  "log": [
   {
    "id": "method",
@@ -103,6 +104,11 @@
   {
    "id": "work-intelligence",
    "at": "2026-11-27T14:57:11.813462Z",
+   "rails": 6
+  },
+  {
+   "id": "work-custody",
+   "at": "2026-11-28T21:47:56.813983Z",
    "rails": 6
   }
  ]
