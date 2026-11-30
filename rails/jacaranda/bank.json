@@ -163,5 +163,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-rocket-man.png"
+ },
+ {
+  "kind": "value",
+  "work": "unchained",
+  "id": "work-unchained",
+  "kicker": "FREE TO READ · ESSAY",
+  "headline": "Unchained Blueprint",
+  "card_body": "What to build when every payment door is closed",
+  "text": "Unchained Blueprint: What to build when every payment door is closed. Free to read, no signup.\n\nhttps://jacaranda-labs.pages.dev/read/unchained-blueprint.html",
+  "link": "https://jacaranda-labs.pages.dev/read/unchained-blueprint.html",
+  "tags": [
+   "writing",
+   "buildinpublic"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-unchained.png"
  }
 ]
