@@ -16,9 +16,10 @@
   "work-sovereign-micro-enterprise",
   "venture-attestos",
   "work-intelligence",
-  "work-custody"
+  "work-custody",
+  "venture-tightbucket"
  ],
- "last_at": "2026-11-28T21:47:56.813983Z",
+ "last_at": "2026-11-30T04:16:08.688085Z",
  "log": [
   {
    "id": "method",
@@ -109,6 +110,11 @@
   {
    "id": "work-custody",
    "at": "2026-11-28T21:47:56.813983Z",
+   "rails": 6
+  },
+  {
+   "id": "venture-tightbucket",
+   "at": "2026-11-30T04:16:08.688085Z",
    "rails": 6
   }
  ]
