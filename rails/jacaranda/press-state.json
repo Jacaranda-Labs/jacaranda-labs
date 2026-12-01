@@ -17,9 +17,10 @@
   "venture-attestos",
   "work-intelligence",
   "work-custody",
-  "venture-tightbucket"
+  "venture-tightbucket",
+  "work-cadence"
  ],
- "last_at": "2026-11-30T04:16:08.688085Z",
+ "last_at": "2026-12-01T12:14:16.322237Z",
  "log": [
   {
    "id": "method",
@@ -115,6 +116,11 @@
   {
    "id": "venture-tightbucket",
    "at": "2026-11-30T04:16:08.688085Z",
+   "rails": 6
+  },
+  {
+   "id": "work-cadence",
+   "at": "2026-12-01T12:14:16.322237Z",
    "rails": 6
   }
  ]
