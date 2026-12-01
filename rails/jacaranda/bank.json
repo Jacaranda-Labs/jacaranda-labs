@@ -178,5 +178,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-unchained.png"
+ },
+ {
+  "kind": "value",
+  "work": "mechanism-audit",
+  "id": "work-mechanism-audit",
+  "kicker": "FREE TO READ · WORKING PAPER",
+  "headline": "The Mechanism Audit",
+  "card_body": "Evidence-first review for products that act without an operator",
+  "text": "The Mechanism Audit: Evidence-first review for products that act without an operator. Free to read, no signup.\n\nhttps://jacaranda-labs.pages.dev/read/mechanism-audit.html",
+  "link": "https://jacaranda-labs.pages.dev/read/mechanism-audit.html",
+  "tags": [
+   "writing",
+   "buildinpublic"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-mechanism-audit.png"
  }
 ]
