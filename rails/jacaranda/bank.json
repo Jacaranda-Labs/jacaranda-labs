@@ -193,5 +193,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-mechanism-audit.png"
+ },
+ {
+  "kind": "value",
+  "work": "the-mechanism-auditor",
+  "id": "work-the-mechanism-auditor",
+  "kicker": "FREE TO READ · BOOK",
+  "headline": "The Mechanism Auditor",
+  "card_body": "How to review a product that runs without you",
+  "text": "The Mechanism Auditor: How to review a product that runs without you. Free to read, no signup.\n\nhttps://jacaranda-labs.pages.dev/read/the-mechanism-auditor.html",
+  "link": "https://jacaranda-labs.pages.dev/read/the-mechanism-auditor.html",
+  "tags": [
+   "writing",
+   "buildinpublic"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-the-mechanism-auditor.png"
  }
 ]
