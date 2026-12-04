@@ -208,5 +208,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-the-mechanism-auditor.png"
+ },
+ {
+  "kind": "value",
+  "work": "the-point-of-failure",
+  "id": "work-the-point-of-failure",
+  "kicker": "FREE TO READ · BOOK",
+  "headline": "The Point of Failure",
+  "card_body": "An operating manual for the person running the estate",
+  "text": "The Point of Failure: An operating manual for the person running the estate. Free to read, no signup.\n\nhttps://jacaranda-labs.pages.dev/read/the-point-of-failure.html",
+  "link": "https://jacaranda-labs.pages.dev/read/the-point-of-failure.html",
+  "tags": [
+   "writing",
+   "buildinpublic"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-the-point-of-failure.png"
  }
 ]
