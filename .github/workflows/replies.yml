@@ -55,7 +55,14 @@ jobs:
           F="--live"
           [ "${{ github.event.inputs.live }}" = "0" ] && F=""
           MAX="${{ github.event.inputs.max || '1' }}"
-          python3 press/replies.py $F --max $MAX
+          set -o pipefail
+          python3 press/replies.py $F --max $MAX 2>&1 | tee reply.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reply-log
+          path: reply.log
+          if-no-files-found: ignore
       - name: remember what was said
         if: always()
         run: |
