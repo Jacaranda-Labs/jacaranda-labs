@@ -200,7 +200,7 @@ MARKETING = re.compile(r"(boost|convert|funnel|roi|engagement rate|average order
                        r"you (should|can|could) (offer|try|use)|upsell|lead magnet)", re.I)
 
 
-def worth_replying(post_text: str, topic: str) -> tuple[bool, str]:
+def worth_replying(post_text: str, topic: str, venture: str = "") -> tuple[bool, str]:
     """Second opinion before drafting. A reply is only welcome where the poster is thinking out loud
     about the venture's subject and a stranger's concrete detail would add something - not on a
     personal post, a vent, an announcement, a sale, or anything where advice would be unsolicited."""
@@ -209,9 +209,12 @@ def worth_replying(post_text: str, topic: str) -> tuple[bool, str]:
     if not key:
         return False, "no drafting key"
     model = _MODEL.get("id") or os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
-    sys_p = ("You are deciding whether a stranger should reply to a Bluesky post at all. Answer with "
-             "the single word YES or NO. YES only if the poster is thinking out loud about the given "
-             "topic and a short, concrete, non-promotional addition from a stranger would be welcome. "
+    sys_p = (f"You are deciding whether {venture or 'this account'} should reply to a Bluesky post at "
+             f"all. Answer with the single word YES or NO. This account is about: {topic}. "
+             "YES only if BOTH hold: the post is squarely inside that subject, and the poster is "
+             "thinking out loud in a way where a short, concrete, non-promotional addition from a "
+             "stranger would be welcome. If the post is off-subject - even if it is a good "
+             "conversation, even if it uses one of our words in another sense - answer NO. "
              "NO for: personal feelings, harassment, politics, news, announcements, giveaways, "
              "self-promotion, venting, jokes, anything where advice would be unsolicited, and anything "
              "where you would have to guess what they meant.")
@@ -356,11 +359,12 @@ def main() -> int:
             cands.append((q, p, text))
     print(f"{venture}: {len(cands)} candidate posts · room for {min(room, run_max)} reply/ies today")
 
+    purpose = c.get("purpose", "") or " ".join(c.get("queries", []))
     sent, refusals = 0, 0
     for q, p, text in cands:
         if sent >= min(room, run_max):
             break
-        ok, why = worth_replying(text, q)
+        ok, why = worth_replying(text, purpose, venture)
         if not ok:
             print(f"  skip @{p['author'].get('handle','?')}: not a conversation to join ({why})")
             refusals = refusals + 1 if why.startswith(("classifier HTTP", "classifier ")) else 0
@@ -368,7 +372,7 @@ def main() -> int:
                 print("  the classifier is failing, not refusing - stopping before it costs the run")
                 break
             continue
-        body = draft(q, text, st)
+        body = draft(f"{purpose} (post matched on: {q})", text, st)
         probs = guards(body, brand, st, text)
         if probs:
             print(f"  skip @{p['author'].get('handle','?')}: {', '.join(probs)}")

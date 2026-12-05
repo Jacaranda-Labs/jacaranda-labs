@@ -1,5 +1,6 @@
 {
  "venture": "Tapstall",
+ "purpose": "taking orders, keeping stock, and getting paid as a small independent shop (markets, craft, food, one-person retail)",
  "per_day": 2,
  "per_run": 1,
  "hours": 48,
