@@ -285,9 +285,15 @@ def post(parent: dict, text: str, token: str, did: str) -> dict:
                 {"repo": did, "collection": "app.bsky.feed.post", "record": rec}, token)
 
 
-def undo(hours: int) -> int:
-    """Withdraw this seat's own replies from the last N hours. Used when a reply reads wrong in the
-    light of day - a public reply that is off-topic is worse than no reply at all."""
+def undo(hours: int, any_reply: bool = False) -> int:
+    """Withdraw replies this rail made in the last N hours. Used when a reply reads wrong in the light
+    of day - a public reply that is off-topic is worse than no reply at all.
+
+    Scoped to the uris in press/reply-state.json on purpose: the seat may be shared with other lanes
+    and with the owner's own typing, and it is not this script's job to delete those. --undo-any
+    widens it to everything the seat posted in the window."""
+    st = state()
+    ours = set(x for x in st.get("made", []) if x)
     token, did = login()
     url = (f"{BSKY}/app.bsky.feed.getAuthorFeed?" +
            urllib.parse.urlencode({"actor": did, "limit": 50}))
@@ -307,6 +313,9 @@ def undo(hours: int) -> int:
             continue
         if created.timestamp() < cutoff:
             continue
+        if ours and not any_reply and post_.get("uri") not in ours:
+            print(f"  left alone (not this rail's): {rec.get('text','')[:60]!r}")
+            continue
         rkey = (post_.get("uri") or "").rsplit("/", 1)[-1]
         if not rkey:
             continue
@@ -323,10 +332,12 @@ def main() -> int:
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--max", type=int, default=0)
     ap.add_argument("--undo-hours", type=int, default=0,
-                    help="withdraw this seat's own replies from the last N hours and exit")
+                    help="withdraw this rail's own replies from the last N hours and exit")
+    ap.add_argument("--undo-any", action="store_true",
+                    help="with --undo-hours, widen it to every reply the seat posted in the window")
     a = ap.parse_args()
     if a.undo_hours:
-        return undo(a.undo_hours)
+        return undo(a.undo_hours, a.undo_any)
     c = cfg()
     venture = c.get("venture", "this venture")
     per_day = int(c.get("per_day", 2))
