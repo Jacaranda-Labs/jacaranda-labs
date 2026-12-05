@@ -223,5 +223,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-the-point-of-failure.png"
+ },
+ {
+  "kind": "value",
+  "work": "operatorship",
+  "id": "work-operatorship",
+  "kicker": "FREE TO READ · BOOK",
+  "headline": "Operatorship",
+  "card_body": "What ate technopreneurship, and what replaced it",
+  "text": "Operatorship: What ate technopreneurship, and what replaced it. Free to read, no signup.\n\nhttps://jacaranda-labs.pages.dev/read/operatorship.html",
+  "link": "https://jacaranda-labs.pages.dev/read/operatorship.html",
+  "tags": [
+   "writing",
+   "buildinpublic"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-operatorship.png"
  }
 ]
