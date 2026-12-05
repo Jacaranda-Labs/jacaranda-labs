@@ -1,0 +1,68 @@
+name: replies
+
+# The reply rail: two public replies a day, one idea each, in conversations that already exist.
+# Portable copy of what press/auto.py does on STPi, Proofhand and TightBucket (210/96/88 replies).
+#
+# Credentials:
+#   JACARANDA_BSKY_ID / JACARANDA_BSKY_PASS   the venture's own Bluesky account (app password)
+#   GROQ_API_KEY        drafts the reply (no key = the lane says so and exits green)
+# Nothing here posts a link, names a product, or replies twice to the same thread.
+
+on:
+  schedule:
+    - cron: "23 8 * * *"
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "1 = post, 0 = dry run"
+        default: "1"
+      max:
+        description: "max replies this run"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: replies
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: reply
+        env:
+          BSKY_IDENTIFIER: ${{ secrets.JACARANDA_BSKY_ID }}
+          BSKY_APP_PASSWORD: ${{ secrets.JACARANDA_BSKY_PASS }}
+          LLM_KEY: ${{ secrets.GROQ_API_KEY }}
+          LLM_BASE: https://api.groq.com/openai/v1
+          LLM_MODEL: llama-3.3-70b-versatile
+        run: |
+          set -e
+          if [ -z "$BSKY_IDENTIFIER" ] || [ -z "$BSKY_APP_PASSWORD" ]; then
+            echo "::notice::reply rail is off: no Bluesky credential for this venture yet"
+            exit 0
+          fi
+          if [ -z "$LLM_KEY" ]; then
+            echo "::notice::reply rail is off: no GROQ_API_KEY to draft with (a template reply to a stranger is spam)"
+            exit 0
+          fi
+          F="--live"
+          [ "${{ github.event.inputs.live }}" = "0" ] && F=""
+          MAX="${{ github.event.inputs.max || '1' }}"
+          python3 press/replies.py $F --max $MAX
+      - name: remember what was said
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain press/reply-state.json)" ]; then
+            git config user.name "reply rail"
+            git config user.email "simba@stpi-cloud.dev"
+            git add press/reply-state.json
+            git commit -m "replies: state after $(date -u +%FT%TZ)"
+            git push
+          fi

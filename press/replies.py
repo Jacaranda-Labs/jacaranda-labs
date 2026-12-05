@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""press/replies.py — the reply rail: find a real conversation, add one useful thing, stop.
+
+This is the portable version of what press/auto.py does on STPi, Proofhand and TightBucket (210, 96
+and 88 replies respectively, all Bluesky, 4 a day). Those three ventures reply; the other four do
+not, because their repos never had the code. This is that code, with no dependency on the rest of
+the press engine: urllib only, one config file, one ledger.
+
+WHAT IT DOES
+  1. Searches Bluesky for a handful of queries defined in press/reply-config.json (last N hours).
+  2. Skips anything we already replied to, anything by us, anything from a bot, anything matching
+     the venture's blocklist, anything older than the window.
+  3. Drafts ONE reply with an OpenAI-compatible LLM (Groq by default): 1-2 sentences, under 240
+     characters, adds something the post missed, concedes what it gets right, no links, no product
+     name, no greeting, no hashtags.
+  4. Checks the draft against hard guards (length, no URL, no product name, no "as an AI", not a
+     near-duplicate of an earlier reply), posts it, and records it in press/reply-state.json.
+  5. Stops at the per-day and per-run caps. Dry by default.
+
+WHY THE GUARDS ARE THIS STRICT
+  A reply to a stranger is the most visible thing the estate does. Two a day, one idea each, in a
+  conversation that was already happening, is a contribution. Anything faster is spam with a face.
+
+    python3 press/replies.py                 # dry run: what it would reply to and with what
+    python3 press/replies.py --live           # post (caps still apply)
+    python3 press/replies.py --live --max 1
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CONFIG = HERE / "reply-config.json"
+STATE = HERE / "reply-state.json"
+UA = "estate-reply-rail/1.0"
+BSKY = "https://bsky.social/xrpc"
+
+BANNED = re.compile(r"(giveaway|cashapp|\bnft\b|airdrop|dm me|click here|buy now|subscribe to my|"
+                    r"follow back|f4f|crypto pump|forex signals)", re.I)
+AI_TELL = re.compile(r"(as an ai|i am an ai|language model|i cannot|i'm sorry, but)", re.I)
+
+
+def cfg() -> dict:
+    if not CONFIG.is_file():
+        raise SystemExit(f"no {CONFIG.name} - nothing to reply about")
+    return json.loads(CONFIG.read_text())
+
+
+def state() -> dict:
+    if STATE.is_file():
+        try:
+            return json.loads(STATE.read_text())
+        except json.JSONDecodeError:
+            pass
+    return {"replied": [], "day": {}, "texts": []}
+
+
+def save(st: dict) -> None:
+    st["texts"] = st.get("texts", [])[-200:]
+    STATE.write_text(json.dumps(st, indent=1) + "\n")
+
+
+def creds() -> tuple[str, str]:
+    ident = (os.environ.get("BSKY_IDENTIFIER") or os.environ.get("BSKY_ID") or "").strip()
+    pw = (os.environ.get("BSKY_APP_PASSWORD") or os.environ.get("BSKY_PASS") or "").strip()
+    if not (ident and pw):
+        raise SystemExit("no Bluesky credentials: set BSKY_IDENTIFIER and BSKY_APP_PASSWORD "
+                         "(the workflow maps this repo's own secret names onto them)")
+    return ident, pw
+
+
+def call(path: str, payload: dict | None = None, token: str = "", method: str | None = None) -> dict:
+    url = f"{BSKY}/{path}"
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode()
+    elif method == "GET":
+        url = url
+    req = urllib.request.Request(
+        url, data=data, method=method or ("POST" if data else "GET"),
+        headers={"Content-Type": "application/json", "User-Agent": UA,
+                 **({"Authorization": f"Bearer {token}"} if token else {})})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def login() -> tuple[str, str]:
+    ident, pw = creds()
+    s = call("com.atproto.server.createSession", {"identifier": ident, "password": pw})
+    return s["accessJwt"], s["did"]
+
+
+def search(q: str, token: str, limit: int = 25, hours: int = 48) -> list[dict]:
+    url = (f"{BSKY}/app.bsky.feed.searchPosts?" +
+           urllib.parse.urlencode({"q": q, "limit": limit, "sort": "latest"}))
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            data = json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as exc:
+        print(f"  search {q!r}: HTTP {exc.code}")
+        return []
+    cutoff = time.time() - hours * 3600
+    out = []
+    for p in data.get("posts") or []:
+        try:
+            created = datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00"))
+        except Exception:                                    # noqa: BLE001
+            continue
+        if created.timestamp() < cutoff:
+            continue
+        out.append(p)
+    return out
+
+
+def draft(topic: str, post_text: str, st: dict) -> str:
+    base = os.environ.get("LLM_BASE", "https://api.groq.com/openai/v1").rstrip("/")
+    key = os.environ.get("LLM_KEY", "").strip()
+    model = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
+    if not key:
+        return ""
+    recent = "\n".join(f"- {t}" for t in st.get("texts", [])[-12:])
+    sys_p = ("You reply to strangers on Bluesky on behalf of a small software studio. One or two "
+             "sentences, at most 240 characters. Add exactly one concrete thing the poster did not "
+             "say - a mechanism, a number, a trade-off. Concede what they got right if they did. "
+             "Never greet, never sign, never mention a product, a company, a price or a link, never "
+             "use a hashtag, never offer to help, never say 'great post'. Plain prose only. If the "
+             "post is not about work, money, hiring, software or running a business, reply with the "
+             "word SKIP and nothing else.")
+    user = (f"Topic: {topic}\nPost: {post_text[:700]}\n\n"
+            f"Replies you have already sent (do not repeat these ideas or phrasings):\n{recent or '- none'}")
+    body = json.dumps({"model": model, "temperature": 0.7, "max_tokens": 160,
+                       "messages": [{"role": "system", "content": sys_p},
+                                    {"role": "user", "content": user}]}).encode()
+    req = urllib.request.Request(f"{base}/chat/completions", data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {key}",
+                                          "Content-Type": "application/json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(r.read())
+        return ((out.get("choices") or [{}])[0].get("message", {}) or {}).get("content", "").strip()
+    except urllib.error.HTTPError as exc:
+        print(f"  draft: LLM HTTP {exc.code} {exc.read()[:160].decode(errors='replace')}")
+        return ""
+    except Exception as exc:                                  # noqa: BLE001
+        print(f"  draft: {type(exc).__name__}: {exc}")
+        return ""
+
+
+def guards(text: str, brand: str, st: dict) -> list[str]:
+    probs = []
+    if not text or text.strip().upper() == "SKIP":
+        return ["model declined"]
+    if not (120 <= len(text) <= 260):
+        probs.append(f"length {len(text)} outside 120-260")
+    if re.search(r"https?://|www\.|\b\w+\.(com|dev|io|co|zw)\b", text):
+        probs.append("contains a link")
+    if re.search(r"#" + r"\w+", text):
+        probs.append("hashtag")
+    if brand and brand.lower() in text.lower():
+        probs.append("names the product")
+    if AI_TELL.search(text):
+        probs.append("AI tell")
+    if BANNED.search(text):
+        probs.append("spam-shaped")
+    for prev in st.get("texts", []):
+        a, b = set(re.findall(r"[a-z]{4,}", prev.lower())), set(re.findall(r"[a-z]{4,}", text.lower()))
+        if a and b and len(a & b) / max(1, len(a | b)) > 0.55:
+            probs.append("too close to a reply already sent")
+            break
+    return probs
+
+
+def post(parent: dict, text: str, token: str, did: str) -> dict:
+    rec = {"$type": "app.bsky.feed.post", "text": text,
+           "createdAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+           "langs": ["en"],
+           "reply": {"root": {"uri": parent["uri"], "cid": parent["cid"]},
+                     "parent": {"uri": parent["uri"], "cid": parent["cid"]}}}
+    return call("com.atproto.repo.createRecord",
+                {"repo": did, "collection": "app.bsky.feed.post", "record": rec}, token)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--max", type=int, default=0)
+    a = ap.parse_args()
+    c = cfg()
+    venture = c.get("venture", "this venture")
+    per_day = int(c.get("per_day", 2))
+    run_max = a.max or int(c.get("per_run", 1))
+    brand = c.get("brand_word", "")
+    st = state()
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sent_today = int(st.get("day", {}).get(today, 0))
+    room = max(0, per_day - sent_today)
+    if room <= 0:
+        print(f"{venture}: {sent_today}/{per_day} replies already sent today - done until tomorrow")
+        return 0
+
+    token, did = login()
+    cands, seen = [], set()
+    for q in c.get("queries", []):
+        for p in search(q, token, hours=int(c.get("hours", 48))):
+            uri = p.get("uri")
+            if not uri or uri in seen or uri in st.get("replied", []):
+                continue
+            if (p.get("author") or {}).get("did") == did:
+                continue
+            text = ((p.get("record") or {}).get("text") or "").strip()
+            if len(text) < 40 or BANNED.search(text):
+                continue
+            seen.add(uri)
+            cands.append((q, p, text))
+    print(f"{venture}: {len(cands)} candidate posts · room for {min(room, run_max)} reply/ies today")
+
+    sent = 0
+    for q, p, text in cands:
+        if sent >= min(room, run_max):
+            break
+        body = draft(q, text, st)
+        probs = guards(body, brand, st)
+        if probs:
+            print(f"  skip @{p['author'].get('handle','?')}: {', '.join(probs)}")
+            continue
+        print(f"  {'POST' if a.live else 'dry '} @{p['author'].get('handle','?')}  <- {text[:70]!r}")
+        print(f"        {body}")
+        if not a.live:
+            sent += 1
+            continue
+        try:
+            post(p, body, token, did)
+        except urllib.error.HTTPError as exc:
+            print(f"        post failed: {exc.code} {exc.read()[:160].decode(errors='replace')}")
+            continue
+        st.setdefault("replied", []).append(p["uri"])
+        st.setdefault("texts", []).append(body)
+        st.setdefault("day", {})[today] = sent_today + sent + 1
+        save(st)
+        sent += 1
+        time.sleep(20)          # a human pace between two public replies
+    print(f"{venture}: {sent} {'posted' if a.live else 'planned'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

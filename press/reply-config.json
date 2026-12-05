@@ -1,0 +1,16 @@
+{
+ "venture": "Tapstall",
+ "per_day": 2,
+ "per_run": 1,
+ "hours": 48,
+ "brand_word": "tapstall",
+ "queries": [
+  "small shop orders",
+  "whatsapp orders",
+  "stock take",
+  "point of sale small business",
+  "inventory spreadsheet",
+  "taking payments small business"
+ ],
+ "_note": "Two replies a day maximum. The rail only joins conversations that are already happening, adds one thing, and never links or names the product."
+}
