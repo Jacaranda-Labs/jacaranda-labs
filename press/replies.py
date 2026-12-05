@@ -230,8 +230,10 @@ def worth_replying(post_text: str, topic: str) -> tuple[bool, str]:
         with urllib.request.urlopen(req, timeout=90) as r:
             out = json.loads(r.read())
         verdict = ((out.get("choices") or [{}])[0].get("message") or {}).get("content", "")
+    except urllib.error.HTTPError as exc:
+        return False, f"classifier HTTP {exc.code} {exc.read()[:160].decode(errors='replace')}"
     except Exception as exc:                                  # noqa: BLE001
-        return False, f"classifier {type(exc).__name__}"
+        return False, f"classifier {type(exc).__name__}: {exc}"
     ok = verdict.strip().upper().startswith(("YES", "Y\n", "Y "))
     return ok, verdict.strip()[:40]
 
@@ -351,13 +353,17 @@ def main() -> int:
             cands.append((q, p, text))
     print(f"{venture}: {len(cands)} candidate posts · room for {min(room, run_max)} reply/ies today")
 
-    sent = 0
+    sent, refusals = 0, 0
     for q, p, text in cands:
         if sent >= min(room, run_max):
             break
         ok, why = worth_replying(text, q)
         if not ok:
             print(f"  skip @{p['author'].get('handle','?')}: not a conversation to join ({why})")
+            refusals = refusals + 1 if why.startswith(("classifier HTTP", "classifier ")) else 0
+            if refusals >= 3:
+                print("  the classifier is failing, not refusing - stopping before it costs the run")
+                break
             continue
         body = draft(q, text, st)
         probs = guards(body, brand, st, text)
