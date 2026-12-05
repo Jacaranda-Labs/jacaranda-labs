@@ -19,6 +19,9 @@ on:
       max:
         description: "max replies this run"
         default: "1"
+      undo_hours:
+        description: "withdraw this seat's own replies from the last N hours (then exit)"
+        default: "0"
 
 permissions:
   contents: write
@@ -56,6 +59,11 @@ jobs:
           [ "${{ github.event.inputs.live }}" = "0" ] && F=""
           MAX="${{ github.event.inputs.max || '1' }}"
           set -o pipefail
+          UNDO="${{ github.event.inputs.undo_hours || '0' }}"
+          if [ "$UNDO" != "0" ]; then
+            python3 press/replies.py --undo-hours "$UNDO" 2>&1 | tee reply.log
+            exit 0
+          fi
           python3 press/replies.py $F --max $MAX 2>&1 | tee reply.log
       - uses: actions/upload-artifact@v4
         if: always()

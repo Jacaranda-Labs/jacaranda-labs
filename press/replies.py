@@ -154,11 +154,13 @@ def draft(topic: str, post_text: str, st: dict) -> str:
     recent = "\n".join(f"- {t}" for t in st.get("texts", [])[-12:])
     sys_p = ("You reply to strangers on Bluesky on behalf of a small software studio. One or two "
              "sentences, at most 240 characters. Add exactly one concrete thing the poster did not "
-             "say - a mechanism, a number, a trade-off. Concede what they got right if they did. "
-             "Never greet, never sign, never mention a product, a company, a price or a link, never "
-             "use a hashtag, never offer to help, never say 'great post'. Plain prose only. If the "
-             "post is not about work, money, hiring, software or running a business, reply with the "
-             "word SKIP and nothing else.")
+             "say - a mechanism, a number, a trade-off - and it must be built out of a detail that is "
+             "actually in their post. Concede what they got right if they did. Never greet, never "
+             "sign, never mention a product, a company, a price or a link, never use a hashtag, never "
+             "offer to help, never give advice in the imperative, never say 'great post', never "
+             "suggest a tactic they should try. Plain prose, two sentences. If the post is not about "
+             "the topic, or you would have to guess what they meant, reply with the word SKIP and "
+             "nothing else.")
     user = (f"Topic: {topic}\nPost: {post_text[:700]}\n\n"
             f"Replies you have already sent (do not repeat these ideas or phrasings):\n{recent or '- none'}")
     body = json.dumps({"model": model, "temperature": 0.7, "max_tokens": 700,
@@ -194,7 +196,47 @@ def draft(topic: str, post_text: str, st: dict) -> str:
         return ""
 
 
-def guards(text: str, brand: str, st: dict) -> list[str]:
+MARKETING = re.compile(r"(boost|convert|funnel|roi|engagement rate|average order value|"
+                       r"you (should|can|could) (offer|try|use)|upsell|lead magnet)", re.I)
+
+
+def worth_replying(post_text: str, topic: str) -> tuple[bool, str]:
+    """Second opinion before drafting. A reply is only welcome where the poster is thinking out loud
+    about the venture's subject and a stranger's concrete detail would add something - not on a
+    personal post, a vent, an announcement, a sale, or anything where advice would be unsolicited."""
+    base = os.environ.get("LLM_BASE", "https://api.groq.com/openai/v1").rstrip("/")
+    key = os.environ.get("LLM_KEY", "").strip()
+    if not key:
+        return False, "no drafting key"
+    model = _MODEL.get("id") or os.environ.get("LLM_MODEL", "").strip()
+    if not model:
+        try:
+            _MODEL["id"] = model = _discover_model(base, key)
+        except Exception:                                     # noqa: BLE001
+            return False, "no model"
+    sys_p = ("You are deciding whether a stranger should reply to a Bluesky post at all. Answer with "
+             "the single word YES or NO. YES only if the poster is thinking out loud about the given "
+             "topic and a short, concrete, non-promotional addition from a stranger would be welcome. "
+             "NO for: personal feelings, harassment, politics, news, announcements, giveaways, "
+             "self-promotion, venting, jokes, anything where advice would be unsolicited, and anything "
+             "where you would have to guess what they meant.")
+    body = json.dumps({"model": model, "temperature": 0, "max_tokens": 400, "reasoning_effort": "low",
+                       "messages": [{"role": "system", "content": sys_p},
+                                    {"role": "user", "content": f"Topic: {topic}\nPost: {post_text[:600]}"}]}).encode()
+    req = urllib.request.Request(f"{base}/chat/completions", data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {key}",
+                                          "Content-Type": "application/json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            out = json.loads(r.read())
+        verdict = ((out.get("choices") or [{}])[0].get("message") or {}).get("content", "")
+    except Exception as exc:                                  # noqa: BLE001
+        return False, f"classifier {type(exc).__name__}"
+    ok = verdict.strip().upper().startswith(("YES", "Y\n", "Y "))
+    return ok, verdict.strip()[:40]
+
+
+def guards(text: str, brand: str, st: dict, post_text: str = "") -> list[str]:
     probs = []
     if not text or text.strip().upper() == "SKIP":
         return ["model declined"]
@@ -210,6 +252,13 @@ def guards(text: str, brand: str, st: dict) -> list[str]:
         probs.append("AI tell")
     if BANNED.search(text):
         probs.append("spam-shaped")
+    if MARKETING.search(text):
+        probs.append("sounds like marketing advice")
+    if post_text:                    # the reply must be grounded in the post it answers
+        have = set(re.findall(r"[a-z]{5,}", post_text.lower()))
+        said = set(re.findall(r"[a-z]{5,}", text.lower()))
+        if not (have & said):
+            probs.append("shares nothing with the post it answers")
     for prev in st.get("texts", []):
         a, b = set(re.findall(r"[a-z]{4,}", prev.lower())), set(re.findall(r"[a-z]{4,}", text.lower()))
         if a and b and len(a & b) / max(1, len(a | b)) > 0.55:
@@ -228,11 +277,48 @@ def post(parent: dict, text: str, token: str, did: str) -> dict:
                 {"repo": did, "collection": "app.bsky.feed.post", "record": rec}, token)
 
 
+def undo(hours: int) -> int:
+    """Withdraw this seat's own replies from the last N hours. Used when a reply reads wrong in the
+    light of day - a public reply that is off-topic is worse than no reply at all."""
+    token, did = login()
+    url = (f"{BSKY}/app.bsky.feed.getAuthorFeed?" +
+           urllib.parse.urlencode({"actor": did, "limit": 50}))
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        feed = json.loads(r.read() or b"{}").get("feed", [])
+    cutoff = time.time() - hours * 3600
+    gone = 0
+    for item in feed:
+        post_ = item.get("post") or {}
+        rec = post_.get("record") or {}
+        if not rec.get("reply"):
+            continue
+        try:
+            created = datetime.fromisoformat(rec["createdAt"].replace("Z", "+00:00"))
+        except Exception:                                     # noqa: BLE001
+            continue
+        if created.timestamp() < cutoff:
+            continue
+        rkey = (post_.get("uri") or "").rsplit("/", 1)[-1]
+        if not rkey:
+            continue
+        call("com.atproto.repo.deleteRecord",
+             {"repo": did, "collection": "app.bsky.feed.post", "rkey": rkey}, token)
+        gone += 1
+        print(f"  withdrew {rkey}: {rec.get('text','')[:70]!r}")
+    print(f"withdrew {gone} reply/ies from the last {hours}h")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--max", type=int, default=0)
+    ap.add_argument("--undo-hours", type=int, default=0,
+                    help="withdraw this seat's own replies from the last N hours and exit")
     a = ap.parse_args()
+    if a.undo_hours:
+        return undo(a.undo_hours)
     c = cfg()
     venture = c.get("venture", "this venture")
     per_day = int(c.get("per_day", 2))
@@ -269,8 +355,12 @@ def main() -> int:
     for q, p, text in cands:
         if sent >= min(room, run_max):
             break
+        ok, why = worth_replying(text, q)
+        if not ok:
+            print(f"  skip @{p['author'].get('handle','?')}: not a conversation to join ({why})")
+            continue
         body = draft(q, text, st)
-        probs = guards(body, brand, st)
+        probs = guards(body, brand, st, text)
         if probs:
             print(f"  skip @{p['author'].get('handle','?')}: {', '.join(probs)}")
             continue
@@ -280,10 +370,11 @@ def main() -> int:
             sent += 1
             continue
         try:
-            post(p, body, token, did)
+            made = post(p, body, token, did)
         except urllib.error.HTTPError as exc:
             print(f"        post failed: {exc.code} {exc.read()[:160].decode(errors='replace')}")
             continue
+        st.setdefault("made", []).append(made.get("uri", ""))
         st.setdefault("replied", []).append(p["uri"])
         st.setdefault("texts", []).append(body)
         st.setdefault("day", {})[today] = sent_today + sent + 1
