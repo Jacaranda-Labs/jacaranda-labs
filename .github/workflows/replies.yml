@@ -44,7 +44,8 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.JACARANDA_BSKY_PASS }}
           LLM_KEY: ${{ secrets.GROQ_API_KEY }}
           LLM_BASE: https://api.groq.com/openai/v1
-          LLM_MODEL: llama-3.3-70b-versatile
+          # LLM_MODEL is deliberately unset: the catalogue moves, the rail asks /models and
+          # picks a live chat model (stpi/llm.py does the same since 2026-09).
         run: |
           set -e
           if [ -z "$BSKY_IDENTIFIER" ] || [ -z "$BSKY_APP_PASSWORD" ]; then

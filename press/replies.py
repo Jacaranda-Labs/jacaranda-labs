@@ -208,12 +208,7 @@ def worth_replying(post_text: str, topic: str) -> tuple[bool, str]:
     key = os.environ.get("LLM_KEY", "").strip()
     if not key:
         return False, "no drafting key"
-    model = _MODEL.get("id") or os.environ.get("LLM_MODEL", "").strip()
-    if not model:
-        try:
-            _MODEL["id"] = model = _discover_model(base, key)
-        except Exception:                                     # noqa: BLE001
-            return False, "no model"
+    model = _MODEL.get("id") or os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
     sys_p = ("You are deciding whether a stranger should reply to a Bluesky post at all. Answer with "
              "the single word YES or NO. YES only if the poster is thinking out loud about the given "
              "topic and a short, concrete, non-promotional addition from a stranger would be welcome. "
@@ -227,8 +222,16 @@ def worth_replying(post_text: str, topic: str) -> tuple[bool, str]:
                                  headers={"Authorization": f"Bearer {key}",
                                           "Content-Type": "application/json", "User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            out = json.loads(r.read())
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                out = json.loads(r.read())
+        except urllib.error.HTTPError as exc:
+            detail = exc.read()[:200].decode(errors="replace")
+            if exc.code in (400, 404) and "model" in detail.lower():
+                _MODEL["id"] = _discover_model(base, key)
+                print(f"  classifier: model unavailable, switched to {_MODEL['id']!r}")
+                return worth_replying(post_text, topic)
+            raise urllib.error.HTTPError(exc.url, exc.code, detail, exc.headers, None)
         verdict = ((out.get("choices") or [{}])[0].get("message") or {}).get("content", "")
     except urllib.error.HTTPError as exc:
         return False, f"classifier HTTP {exc.code} {exc.read()[:160].decode(errors='replace')}"
