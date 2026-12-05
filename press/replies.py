@@ -123,10 +123,31 @@ def search(q: str, token: str, limit: int = 25, hours: int = 48) -> list[dict]:
     return out
 
 
+_MODEL: dict[str, str] = {}
+
+
+def _discover_model(base: str, key: str) -> str:
+    """Catalogueues rotate (the estate's own stpi/llm.py learned this in 2026-09: a hardcoded model
+    name is a 404 waiting to happen). Ask /models and prefer a chat model."""
+    req = urllib.request.Request(f"{base}/models", headers={"Authorization": f"Bearer {key}",
+                                                            "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        ids = [m["id"] for m in json.loads(r.read()).get("data", []) if isinstance(m, dict) and "id" in m]
+    skip = ("whisper", "tts", "guard", "orpheus", "embed", "safeguard", "compound", "rerank")
+    ids = [i for i in ids if not any(x in i.lower() for x in skip)]
+    for pref in ("llama-3.3", "llama-4", "gpt-oss", "llama-3.1", "qwen", "mistral", "llama"):
+        for i in ids:
+            if pref in i.lower():
+                return i
+    if not ids:
+        raise RuntimeError("no chat models available for this key")
+    return ids[0]
+
+
 def draft(topic: str, post_text: str, st: dict) -> str:
     base = os.environ.get("LLM_BASE", "https://api.groq.com/openai/v1").rstrip("/")
     key = os.environ.get("LLM_KEY", "").strip()
-    model = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
+    model = _MODEL.get("id") or os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
     if not key:
         return ""
     recent = "\n".join(f"- {t}" for t in st.get("texts", [])[-12:])
@@ -150,7 +171,15 @@ def draft(topic: str, post_text: str, st: dict) -> str:
             out = json.loads(r.read())
         return ((out.get("choices") or [{}])[0].get("message", {}) or {}).get("content", "").strip()
     except urllib.error.HTTPError as exc:
-        print(f"  draft: LLM HTTP {exc.code} {exc.read()[:160].decode(errors='replace')}")
+        detail = exc.read()[:200].decode(errors="replace")
+        if exc.code in (400, 404) and "model" in detail.lower() and "id" not in _MODEL:
+            try:
+                _MODEL["id"] = _discover_model(base, key)
+                print(f"  draft: model unavailable, switched to {_MODEL['id']!r}")
+                return draft(topic, post_text, st)
+            except Exception as de:                          # noqa: BLE001
+                print(f"  draft: model discovery failed ({de})")
+        print(f"  draft: LLM HTTP {exc.code} {detail}")
         return ""
     except Exception as exc:                                  # noqa: BLE001
         print(f"  draft: {type(exc).__name__}: {exc}")
