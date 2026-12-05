@@ -1,0 +1,47 @@
+[
+ {
+  "title": "Does a customer need to install an app?",
+  "url": "https://tapstall-store.pages.dev/answers/does-a-customer-need-to-install-an-app/",
+  "excerpt": "No. The store is a page behind a link, so it opens in whatever browser the customer already has."
+ },
+ {
+  "title": "Does Tapstall take a commission?",
+  "url": "https://tapstall-store.pages.dev/answers/does-tapstall-take-a-commission/",
+  "excerpt": "No. There is no order cap and no commission; the shop keeps its own order data and can export it to its own Google Sheet."
+ },
+ {
+  "title": "How long does it take to open a store?",
+  "url": "https://tapstall-store.pages.dev/answers/how-long-does-it-take-to-open-a-store/",
+  "excerpt": "About 90 seconds: put the menu in, share the link, and start taking orders from the chat apps the shop already sells in."
+ },
+ {
+  "title": "How much does Tapstall cost?",
+  "url": "https://tapstall-store.pages.dev/answers/how-much-does-tapstall-cost/",
+  "excerpt": "It is free for 60 days with no card. After that it is $7 a month or $60 a year, or R129 a month or R999 a year in South Africa."
+ },
+ {
+  "title": "What is Tapstall?",
+  "url": "https://tapstall-store.pages.dev/answers/what-is-tapstall/",
+  "excerpt": "Tapstall is a store link for small shops: a customer taps it, picks from the menu and pays the exact amount, and the order arrives in a dashboard the shop owns."
+ },
+ {
+  "title": "Which payments does Tapstall work with?",
+  "url": "https://tapstall-store.pages.dev/answers/which-payments-does-tapstall-work-with/",
+  "excerpt": "The shops it is built for use EcoCash, InnBucks, PayShap and ZIPIT, alongside ordinary bank transfers."
+ },
+ {
+  "title": "Who is Tapstall for?",
+  "url": "https://tapstall-store.pages.dev/answers/who-is-tapstall-for/",
+  "excerpt": "Small retailers and social sellers in Zimbabwe and South Africa, especially those taking orders through WhatsApp, Facebook and Instagram."
+ },
+ {
+  "title": "Why not just use Shopify?",
+  "url": "https://tapstall-store.pages.dev/answers/why-not-just-use-shopify/",
+  "excerpt": "Shopify and the platforms built for Silicon Valley assume cards, couriers and a checkout flow that many shops in Zimbabwe and South Africa do not have. Tapstall is built around local payment rails and chat-based selling."
+ },
+ {
+  "title": "Tapstall: online storefront and order rail for small shops, in plain terms",
+  "url": "https://tapstall-store.pages.dev/writing/tapstall-online-storefront-and-order-rail-for-small-shops-in/",
+  "excerpt": "Tapstall gives a shop one link: the customer taps it, picks, and pays the exact amount, and the order lands in a dashboard the shop owns."
+ }
+]

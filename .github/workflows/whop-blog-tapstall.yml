@@ -1,0 +1,52 @@
+name: whop-blog
+
+# Posts this venture's next blog article into its own Whop forum, once a day.
+#
+# Why a separate workflow: the press lanes of Bidfold, Tapstall, Coldread and Open Practice have
+# no Whop rail at all (only STPi, Proofhand and TightBucket ship one inside press/auto.py). This
+# is the smallest thing that makes the other four post to Whop too, without touching their press
+# engine.
+#
+# It soft-skips when WHOP_API_KEY is not set, so a venture that is not wired yet still runs green.
+
+on:
+  schedule:
+    - cron: "45 10 * * *"      # 12:45 Harare, after the press slots
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = plan only"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: post the next article to Whop
+        env:
+          WHOP_API_KEY: ${{ secrets.WHOP_API_KEY }}
+          WHOP_COMPANY_ID: ${{ vars.WHOP_COMPANY_ID }}
+          WHOP_PUBLIC_EXP_ID: ${{ vars.WHOP_PUBLIC_EXP_ID }}
+          WHOP_MEMBER_EXP_ID: ${{ vars.WHOP_MEMBER_EXP_ID }}
+          DRY: ${{ inputs.dry }}
+        run: python3 rails/tapstall/whop_blog.py
+      - name: remember what has been posted
+        run: |
+          D="$(dirname rails/tapstall/whop_blog.py)"
+          F="$D/whop-blog-state.json"
+          if [ -f "$F" ] && [ -n "$(git status --porcelain "$F")" ]; then
+            git config user.email press@estate.local
+            git config user.name whop-blog
+            git add "$F"
+            git commit -q -m "whop-blog: record the article that went out"
+            git push -q
+          fi
