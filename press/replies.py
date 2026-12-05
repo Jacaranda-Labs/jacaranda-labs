@@ -45,6 +45,7 @@ STATE = HERE / "reply-state.json"
 UA = "estate-reply-rail/1.0"
 BSKY = "https://bsky.social/xrpc"
 
+STOP = {"with", "your", "from", "that", "this", "have", "what", "when", "small", "business"}
 BANNED = re.compile(r"(giveaway|cashapp|\bnft\b|airdrop|dm me|click here|buy now|subscribe to my|"
                     r"follow back|f4f|crypto pump|forex signals)", re.I)
 AI_TELL = re.compile(r"(as an ai|i am an ai|language model|i cannot|i'm sorry, but)", re.I)
@@ -160,16 +161,23 @@ def draft(topic: str, post_text: str, st: dict) -> str:
              "word SKIP and nothing else.")
     user = (f"Topic: {topic}\nPost: {post_text[:700]}\n\n"
             f"Replies you have already sent (do not repeat these ideas or phrasings):\n{recent or '- none'}")
-    body = json.dumps({"model": model, "temperature": 0.7, "max_tokens": 160,
+    body = json.dumps({"model": model, "temperature": 0.7, "max_tokens": 700,
+                       "reasoning_effort": "low",
                        "messages": [{"role": "system", "content": sys_p},
                                     {"role": "user", "content": user}]}).encode()
     req = urllib.request.Request(f"{base}/chat/completions", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {key}",
                                           "Content-Type": "application/json", "User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=90) as r:
             out = json.loads(r.read())
-        return ((out.get("choices") or [{}])[0].get("message", {}) or {}).get("content", "").strip()
+        ch = (out.get("choices") or [{}])[0]
+        msg = ch.get("message") or {}
+        text = (msg.get("content") or "").strip()
+        if not text:
+            print(f"  draft: empty completion (finish={ch.get('finish_reason')}, "
+                  f"reasoning_chars={len(str(msg.get('reasoning') or ''))})")
+        return text
     except urllib.error.HTTPError as exc:
         detail = exc.read()[:200].decode(errors="replace")
         if exc.code in (400, 404) and "model" in detail.lower() and "id" not in _MODEL:
@@ -248,8 +256,11 @@ def main() -> int:
             if (p.get("author") or {}).get("did") == did:
                 continue
             text = ((p.get("record") or {}).get("text") or "").strip()
-            if len(text) < 40 or BANNED.search(text):
+            if len(text) < 60 or BANNED.search(text):
                 continue
+            words = [w for w in re.findall(r"[a-z]{4,}", q.lower()) if w not in STOP]
+            if words and sum(1 for w in words if w in text.lower()) < max(1, len(words) // 3):
+                continue                    # searchPosts is loose; a reply needs the post to be about it
             seen.add(uri)
             cands.append((q, p, text))
     print(f"{venture}: {len(cands)} candidate posts · room for {min(room, run_max)} reply/ies today")
