@@ -238,5 +238,20 @@
    "buildinpublic"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-operatorship.png"
+ },
+ {
+  "kind": "value",
+  "work": "sovereign-micro-enterprise",
+  "id": "work-sovereign-micro-enterprise-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "The Sovereign Micro-Enterprise",
+  "card_body": "A Governance-First Architecture for Zero-Capital Agentic Businesses",
+  "text": "The founding field report of the Distributed Cognitive Autonomous Infrastructure programme. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/sovereign-micro-enterprise.html",
+  "link": "https://jacaranda-labs.pages.dev/read/sovereign-micro-enterprise.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-sovereign-micro-enterprise-argument.png"
  }
 ]
