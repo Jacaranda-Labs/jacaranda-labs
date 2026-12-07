@@ -253,5 +253,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-sovereign-micro-enterprise-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "ledger",
+  "id": "work-ledger-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "The Ledger and the Shopkeeper",
+  "card_body": "Building commerce for the markets the platforms forgot",
+  "text": "A trade book on building a merchant rail for shops the platforms skipped — written from the release log rather than the pitch deck. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/the-ledger-and-the-shopkeeper.html",
+  "link": "https://jacaranda-labs.pages.dev/read/the-ledger-and-the-shopkeeper.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-ledger-argument.png"
  }
 ]
