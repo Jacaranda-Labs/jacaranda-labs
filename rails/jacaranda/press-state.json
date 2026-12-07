@@ -22,9 +22,10 @@
   "work-musk-mirror",
   "work-traffic",
   "work-pinterest",
-  "work-rocket-man"
+  "work-rocket-man",
+  "work-unchained"
  ],
- "last_at": "2026-12-06T14:54:13.117993Z",
+ "last_at": "2026-12-07T20:58:37.823656Z",
  "log": [
   {
    "id": "method",
@@ -145,6 +146,11 @@
   {
    "id": "work-rocket-man",
    "at": "2026-12-06T14:54:13.117993Z",
+   "rails": 6
+  },
+  {
+   "id": "work-unchained",
+   "at": "2026-12-07T20:58:37.823656Z",
    "rails": 6
   }
  ]
