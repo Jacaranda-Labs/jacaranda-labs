@@ -264,7 +264,7 @@ def touch_copy(lead: dict, venture: dict, step: int, freebie_url: str) -> tuple[
         body = (
             f"{hi}\n\n"
             f"{observation(lead)}.\n\n"
-            f"I built {venture.get('name', 'something')} for exactly that kind of work — "
+            f"{venture.get('name', 'This service')} is designed for exactly that kind of work — "
             f"{(venture.get('sells') or 'it helps with the part nobody has time for')}. "
             f"I would rather show you than describe it.\n\n"
             f"There is a short piece written for {company} specifically — no pitch, no links, "
