@@ -2,20 +2,24 @@
  "replied": [
   "at://did:plc:tershakttkr72nmnpyplj5pw/app.bsky.feed.post/3n3vx3jg4nk2g",
   "at://did:plc:dtwjt2bub7rg6wv4kn2xsqr4/app.bsky.feed.post/3n3x567d63226",
-  "at://did:plc:xkwbycjitd22iajgttpjcix6/app.bsky.feed.post/3n3wog3cay22d"
+  "at://did:plc:xkwbycjitd22iajgttpjcix6/app.bsky.feed.post/3n3wog3cay22d",
+  "at://did:plc:hs7bfyuhqk2vy6tiyo7glnv3/app.bsky.feed.post/3n436wmkq4c2d"
  ],
  "day": {
   "2026-12-05": 1,
   "2026-12-06": 1,
-  "2026-12-07": 1
+  "2026-12-07": 1,
+  "2026-12-08": 1
  },
  "texts": [
   "You\u2019re keeping inventory tight\u2014only 2 large calendars left\u2014so buyers will rush before they\u2019re gone. With 30+ small calendars in stock, you can offer a bundle discount to boost average order value.",
   "You nailed the shipping\u2011cutoff trick\u2014setting a clear \u201cOrders now ship Jan\u202f2\u201d banner really cuts the back\u2011and\u2011forth. Pinning the gift\u2011card list right below it also keeps the most\u2011wanted item front\u2011of\u2011mind.",
-  "Testing the checkout on a phone reveals a three\u2011step flow, and the shipping cost appears on step\u202f2 rather than the final confirmation. Spotting that early lets you tweak the UI before the holiday rush."
+  "Testing the checkout on a phone reveals a three\u2011step flow, and the shipping cost appears on step\u202f2 rather than the final confirmation. Spotting that early lets you tweak the UI before the holiday rush.",
+  "Dropping the minimum is a smart move\u2014those tiny orders really do add up. We run the shop on a standalone site and have a mailing list of about 500 subscribers who get notified of sales right away."
  ],
  "made": [
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n3yhvsgkns2k",
-  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n432awomdu2d"
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n432awomdu2d",
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n45jzzttu32g"
  ]
 }
