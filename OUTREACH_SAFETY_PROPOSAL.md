@@ -1,0 +1,7 @@
+# Jacaranda outreach safety proposal — not deployed
+
+The legacy scheduled sender contains outdated venture names and offers, "I built" wording, unsourced lead observations and public-repository draft/state/freebie publication. Its reply handling is manual, with no comprehensive inbox ingestion or cross-venture mailbox coordination. Real current production sending and configured secrets have not been verified.
+
+This proposal uses Bidfold's customer-facing name and a minimal free desk/scorecard/calculator description, removes "I built" from the dynamic first-touch copy, requires a recent own-domain human-attested observation and a separately attested profile, and holds Open Practice and KiLN. The attestation is not automated proof; reviewers must verify the exact source, current offer and rights. No real profile is marked verified here. It also blocks public contact-bearing draft/freebie generation on the reviewed main run and disables autonomous delivery, including first touches. The existing manual `--replied` event log and legacy hunter/profile paths still need privacy review; this branch is not a complete replacement for them.
+
+This is not Bidfold parity or a working mail rail. No central suppression client, complete inbox scan, private durable state, safe queue migration, real threaded replies or per-venture source connectors are present. Do not merge or deploy as a complete solution. If deployed now, automatic sending would stop, so agree rollout and queue-preserving behavior first. No email was sent by these tests.

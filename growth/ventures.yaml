@@ -24,11 +24,11 @@ defaults:
 
 ventures:
   deskos:
-    name: DeskOS
+    name: Bidfold
     reply_phrase: "TENDERS"
-    url: https://desk.tapstall.com
-    sells: "a tender desk: open public tenders from 13 sources read every morning, soonest deadline first"
-    price: "free tier; Pro for the weekly pack"
+    url: https://bidfold-store.pages.dev/
+    sells: "a free tender desk with scorecards and calculators"
+    price: "verify before outreach"
     who: "small firms that bid for public contracts — construction, supplies, consulting, IT, cleaning, security"
     signals:
       strong: [tender, tenders, procurement, bid, bids, rfq, rfp, eoi, "request for proposal", praz, ppa]
@@ -38,21 +38,15 @@ ventures:
       - '"supplier registration" "tender" Harare Zimbabwe contact email'
       - '"bid" "tender" "company profile" Zambia OR Zimbabwe procurement contact'
     first_touch: |
-      Subject: {company} and the tenders you have not seen yet
+      Subject: {company} and tender preparation
 
       Hello,
 
-      I run DeskOS. It reads 13 public tender sources — World Bank, UN agencies, the EBRD, EU TED and
-      national portals — every morning and puts them on one page, soonest deadline first, each linked
-      to the original notice.
-
       {why}
 
-      The free tier covers the daily list. If it is useful, Pro adds the weekly read: what closed,
-      what is closing, and what your firm is eligible for. No account needed to look:
-      https://desk.tapstall.com
+      Bidfold offers a free tender desk with scorecards and calculators. Would you like a link?
 
-      If this is not relevant, reply "stop" and I will remove you.
+      Reply "stop" and I will remove you.
 
       Courage
       Jacaranda Labs · jacaranda-labs.pages.dev
@@ -122,7 +116,7 @@ ventures:
       Jacaranda Labs · jacaranda-labs.pages.dev
 
   attestos:
-    name: AttestOS
+    name: Proofhand
     reply_phrase: "BOTS"
     url: https://attestos-edge.proofhand.workers.dev
     sells: "proof that a request comes from a real user and not a script — passkeys, private access tokens, proof of work"
@@ -183,7 +177,7 @@ ventures:
       Jacaranda Labs · jacaranda-labs.pages.dev
 
   mechanism-audit:
-    name: Mechanism Audit
+    name: Coldread
     reply_phrase: "AUDIT"
     url: https://mechanism-audit.whop.site
     sells: "an audit of whether a product's stated mechanism is the one it actually runs"

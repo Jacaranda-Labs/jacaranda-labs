@@ -1,43 +1,10 @@
 #!/usr/bin/env python3
-"""outreach — the three-touch sequence, per channel, that the estate now runs itself.
+"""Jacaranda outreach safety proposal — local branch, not live or send-ready.
 
-This changes a standing rule. Until 2026-11-10 the estate researched leads and a human pressed send
-("never send from an automated system"). The owner reversed that on 2026-11-10:
-
-    "after a lead is identified and their contacts got, the system drafts outreach for every channel
-     we have their contacts. For rails we can actually autonomously send outreach — email, bluesky,
-     mastodon — the system should send."
-
-So this file is the sender. The sequence, per lead per channel:
-
-    touch 1   T+0     emotional, plain text, no HTML, no links, no attachments.
-                      The only call to action is a phrase: "reply TENDERS".
-    touch 2   T+48h   the freebie: a link to a plain-text page written for that one organisation.
-    touch 3   T+72h   one last touch, short, then the sequence ends for that channel for good.
-
-A reply at any point — to any channel — stops every channel's sequence for that lead and moves them to
-`freebie`. The sequence is capped, jittered, business-hours only, and it refuses to touch a domain on
-the do-not-contact list. Every send is an event in an append-only log, so "what did we actually say to
-whom" is a query, not a guess.
-
-    python3 growth/outreach.py --status              # who is where in the sequence
-    python3 growth/outreach.py --draft tensor.co.zw  # draft every channel we hold a contact for
-    python3 growth/outreach.py --due --dry           # what would go out right now
-    python3 growth/outreach.py --due                 # send what is due (caps, window, DNC respected)
-    python3 growth/outreach.py --replied tensor.co.zw --channel email --phrase TENDERS
-    python3 growth/outreach.py --selftest
-
-Which rails can actually send is a property of the rail, not of optimism:
-
-    email      SMTP_* env present       → sends
-    mastodon   lead has a handle        → sends a direct status (visibility=direct)
-    bluesky    no DM endpoint exists in the AT Protocol public API → drafts only
-    reddit     needs a script app       → drafts only until configured
-    whatsapp   no API for this          → drafts only, as a copy-paste block
-
-Anything that cannot send still gets a draft in growth/outreach/outbox/, so the channel is never simply
-dropped — and the status line says which is which, because a rail that silently does nothing is the
-failure mode this estate keeps writing papers about.
+The legacy implementation sent autonomously and committed outreach state and drafts
+from a public repository. This proposal holds all delivery and public drafting until
+reviewed evidence, private state, shared-mailbox coordination and complete reply
+coverage are implemented. The existing runtime remains unchanged unless deployed.
 """
 from __future__ import annotations
 
@@ -192,13 +159,47 @@ def host_of(lead: dict) -> str:
     return (lead.get("domain") or "").lower().replace("https://", "").strip("/")
 
 
+def reviewed_observation(lead: dict) -> str:
+    """A human attestation, not an automated source check. Fail closed on missing/stale records."""
+    r = lead.get("reviewed_evidence")
+    if not isinstance(r, dict) or r.get("review_status") != "human_verified":
+        raise ValueError("human-verified public evidence required")
+    reviewer = r.get("reviewer")
+    quote = r.get("quote")
+    if not isinstance(reviewer, str) or not reviewer.strip() or not isinstance(quote, str):
+        raise ValueError("reviewer and exact quote required")
+    quote = quote.strip()
+    if not 20 <= len(quote) <= 220 or "\n" in quote or "\r" in quote or "http" in quote.lower():
+        raise ValueError("invalid quote")
+    try:
+        source = urllib.parse.urlsplit(r.get("url", ""))
+        observed = dt.datetime.fromisoformat(str(r.get("checked_at", "")).replace("Z", "+00:00"))
+        age = (now() - observed).total_seconds()
+        lead_domain = host_of(lead).removeprefix("www.")
+        source_domain = (source.hostname or "").lower().removeprefix("www.")
+        if (source.scheme != "https" or source.username or source.password or source.port not in (None, 443)
+            or not lead_domain or source_domain != lead_domain or not -300 <= age <= 30 * 86400):
+            raise ValueError("evidence source or age invalid")
+    except (TypeError, ValueError, AttributeError):
+        raise ValueError("evidence source or age invalid") from None
+    return quote
+
+
 def observation(lead: dict) -> str:
-    """The one concrete thing we noticed about them. Comes from the hunter's `why` field."""
-    why = (lead.get("why") or "").strip()
-    if why:
-        return why.rstrip(".")
-    title = (lead.get("title") or host_of(lead)).split("|")[0].strip()
-    return f"your page says what {title} does, and it is the kind of work this was built for"
+    return f'Your public site says: “{reviewed_observation(lead)}”'
+
+
+def review_ready(lead: dict, venture: dict) -> bool:
+    # Profile approval is separate from lead evidence; no automatic approval is supplied here.
+    if str(lead.get("venture") or "").lower() in ("open-practice", "openpractice", "kiln"):
+        return False
+    if venture.get("outreach_verified") is not True:
+        return False
+    try:
+        reviewed_observation(lead)
+        return True
+    except ValueError:
+        return False
 
 
 def freebie_text(lead: dict, venture: dict) -> str:
@@ -264,12 +265,10 @@ def touch_copy(lead: dict, venture: dict, step: int, freebie_url: str) -> tuple[
         body = (
             f"{hi}\n\n"
             f"{observation(lead)}.\n\n"
-            f"I built {venture.get('name', 'something')} for exactly that kind of work — "
-            f"{(venture.get('sells') or 'it helps with the part nobody has time for')}. "
+            f"{venture.get('name', 'The service')} offers "
+            f"{(venture.get('sells') or 'a service for this work')}. "
             f"I would rather show you than describe it.\n\n"
-            f"There is a short piece written for {company} specifically — no pitch, no links, "
-            f"nothing to sign up for. If you want it, reply with the word {phrase} and it comes "
-            f"back to you in plain text.\n\n"
+            f"Would it be useful if I sent a short note? If so, reply with the word {phrase}.\n\n"
             f"If it is not for you, reply STOP and I will not write again.\n\n"
             f"— Courage\n"
             f"Jacaranda Labs, Harare\n"
@@ -470,16 +469,13 @@ def draft(domain: str) -> int:
         return 2
     lead = leads[0]
     venture = venture_of(lead)
-    url = write_freebie(lead, venture)
-    print(f"{host_of(lead)} · {venture.get('name')} · keyword {keyword(venture)}")
-    print(f"  freebie → {url}")
-    rs = rails()
-    for ch in contacts(lead):
-        subject, body = touch_copy(lead, venture, 1, url)
-        can = rs.get(ch, {}).get("can_send")
-        path = draft_file(lead, ch, 1, subject, body)
-        print(f"  {ch:<9}{'SENDS' if can else 'draft':<6}{path.relative_to(HERE)}")
-    return 0
+    if not review_ready(lead, venture):
+        print("outreach held: verified profile and recent reviewed evidence required")
+        return 2
+    # This repository is public and the old draft directory is committed by the workflow.
+    # Until an owner-approved private draft store exists, do not write contact-bearing drafts.
+    print("draft held: private draft storage is not configured")
+    return 2
 
 
 def run(dry: bool = False, limit: int = 0) -> int:
@@ -489,33 +485,21 @@ def run(dry: bool = False, limit: int = 0) -> int:
         return 0
     sent = 0
     for lead in load_leads():
+        venture = venture_of(lead)
+        if not review_ready(lead, venture):
+            continue
         for job in next_due(lead):
             ch, step = job["channel"], job["step"]
             rail = rs.get(ch, {"can_send": False, "why": "unknown rail"})
-            venture = venture_of(lead)
-            url = write_freebie(lead, venture)
-            subject, body = touch_copy(lead, venture, step, url)
             tag = f"{host_of(lead):<26}{ch:<9}t{step}"
             if dry:
                 print(f"  WOULD SEND {tag}{'' if rail['can_send'] else '  (draft only: ' + rail['why'] + ')'}")
                 sent += 1
                 continue
-            if not rail["can_send"]:
-                p = draft_file(lead, ch, step, subject, body)
-                log({"event": "drafted", "domain": host_of(lead), "channel": ch, "step": step,
-                     "path": str(p.relative_to(ROOT)), "why": rail["why"]})
-                print(f"  DRAFT {tag}{rail['why']}")
-                continue
-            if sent_today(ch) >= DAILY_CAP.get(ch, 10):
-                print(f"  CAP   {tag}daily cap for {ch} reached")
-                continue
-            ok, detail = send_one(lead, ch, step, subject, body, venture.get("sender", ""))
-            log({"event": "sent" if ok else "failed", "domain": host_of(lead), "channel": ch,
-                 "step": step, "detail": detail})
-            print(f"  {'SENT ' if ok else 'FAIL '}{tag}{detail}")
-            if ok:
-                sent += 1
-            time.sleep(random.uniform(1.5, 4.0))       # jitter: a machine can still be polite
+            # Public event/draft storage, missing shared mailbox limits and missing inbox
+            # coverage make autonomous delivery unsafe; leave everything on hold.
+            print(f"  HOLD  {tag}private state and coordinated mail rails are not ready")
+            continue
         if limit and sent >= limit:
             print(f"  stop: limit {limit} reached")
             break
@@ -527,15 +511,8 @@ def run(dry: bool = False, limit: int = 0) -> int:
 def replied(domain: str, channel: str = "", phrase: str = "") -> int:
     dom = domain.lower().strip("/")
     log({"event": "replied", "domain": dom, "channel": channel or "any", "phrase": phrase})
-    # a reply stops every channel, and the freebie is what they get back
-    for lead in [l for l in load_leads() if host_of(l) == dom]:
-        venture = venture_of(lead)
-        url = write_freebie(lead, venture)
-        path = OUTBOX / f"REPLY-{freebie_slug(lead)}.txt"
-        OUTBOX.mkdir(parents=True, exist_ok=True)
-        path.write_text(freebie_text(lead, venture))
-        print(f"{dom}: sequence stopped on every channel. Freebie to send by hand or by rail: {url}")
-        print(f"  plain-text copy → {path.relative_to(HERE)}")
+    # Do not publish personalised notes or create contact-bearing drafts in the public repo.
+    print(f"{dom}: sequence stopped on every channel; any reply requires private review.")
     return 0
 
 
@@ -543,7 +520,7 @@ def status() -> int:
     rs = rails()
     print("rails:")
     for name, r in rs.items():
-        print(f"  {name:<9}{'SENDS ' if r['can_send'] else 'draft  '}{r['why']}")
+        print(f"  {name:<9}{'configured, held ' if r['can_send'] else 'held: '}{r['why']}")
     leads = load_leads()
     if not leads:
         print("\nno leads yet — run growth/leadhunt.py first")
@@ -564,7 +541,8 @@ def status() -> int:
 def selftest() -> int:
     problems = []
     lead = {"venture": "deskos", "domain": "example.co.zw", "title": "Example Ltd",
-            "email": "info@example.co.zw", "why": "I looked at example.co.zw: your site says tender"}
+            "email": "info@example.co.zw", "reviewed_evidence": {"review_status": "human_verified", "reviewer": "test reviewer",
+            "quote": "We provide procurement advisory services.", "url": "https://example.co.zw/about", "checked_at": iso()}}
     venture = {"id": "deskos", "name": "DeskOS", "sells": "a tender desk", "reply_phrase": "TENDERS"}
     for step in (1, 2, 3):
         subject, body = touch_copy(lead, venture, step, "https://x/y.txt")
