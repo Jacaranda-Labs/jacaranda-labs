@@ -268,5 +268,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-ledger-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "intelligence",
+  "id": "work-intelligence-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "Intelligence, Data and Judgement",
+  "card_body": "An applied introduction to artificial intelligence, with a production case",
+  "text": "A textbook written to be taught from. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/intelligence-data-and-judgement.html",
+  "link": "https://jacaranda-labs.pages.dev/read/intelligence-data-and-judgement.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-intelligence-argument.png"
  }
 ]
