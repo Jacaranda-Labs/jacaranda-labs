@@ -283,5 +283,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-intelligence-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "custody",
+  "id": "work-custody-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "Order Without Custody",
+  "card_body": "Governance-first design for merchant commerce rails in low-infrastructure economies",
+  "text": "Small merchants already sell at scale — through chat threads, pages and a phone number painted on a wall — but they sell without a record. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/order-without-custody.html",
+  "link": "https://jacaranda-labs.pages.dev/read/order-without-custody.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-custody-argument.png"
  }
 ]
