@@ -24,9 +24,10 @@
   "work-pinterest",
   "work-rocket-man",
   "work-unchained",
-  "work-mechanism-audit"
+  "work-mechanism-audit",
+  "work-the-mechanism-auditor"
  ],
- "last_at": "2026-12-09T06:39:19.928433Z",
+ "last_at": "2026-12-11T05:46:17.166717Z",
  "log": [
   {
    "id": "method",
@@ -158,6 +159,11 @@
    "id": "work-mechanism-audit",
    "at": "2026-12-09T06:39:19.928433Z",
    "rails": 6
+  },
+  {
+   "id": "work-the-mechanism-auditor",
+   "at": "2026-12-11T05:46:17.166717Z",
+   "rails": 3
   }
  ]
 }
