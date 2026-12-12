@@ -25,9 +25,10 @@
   "work-rocket-man",
   "work-unchained",
   "work-mechanism-audit",
-  "work-the-mechanism-auditor"
+  "work-the-mechanism-auditor",
+  "work-the-point-of-failure"
  ],
- "last_at": "2026-12-11T05:46:17.166717Z",
+ "last_at": "2026-12-12T14:41:22.324754Z",
  "log": [
   {
    "id": "method",
@@ -164,6 +165,11 @@
    "id": "work-the-mechanism-auditor",
    "at": "2026-12-11T05:46:17.166717Z",
    "rails": 3
+  },
+  {
+   "id": "work-the-point-of-failure",
+   "at": "2026-12-12T14:41:22.324754Z",
+   "rails": 6
   }
  ]
 }
