@@ -7,7 +7,8 @@
   "at://did:plc:haaq7phs6kn67qhdlwk32ijt/app.bsky.feed.post/3n46537qlic2o",
   "at://did:plc:dm5s3rshsbfs33yypv2bphsc/app.bsky.feed.post/3n4e5x4jvzs25",
   "at://did:plc:xkwbycjitd22iajgttpjcix6/app.bsky.feed.post/3n4fs66tllc2b",
-  "at://did:plc:cvroecxkdy2j54cy7p3aebs4/app.bsky.feed.post/3n4j32vxmh22i"
+  "at://did:plc:cvroecxkdy2j54cy7p3aebs4/app.bsky.feed.post/3n4j32vxmh22i",
+  "at://did:plc:oaopkjbfjfddpoj7x72pfu3j/app.bsky.feed.post/3n4lls2xzfk2o"
  ],
  "day": {
   "2026-12-05": 1,
@@ -17,7 +18,7 @@
   "2026-12-09": 1,
   "2026-12-11": 1,
   "2026-12-12": 1,
-  "2026-12-13": 1
+  "2026-12-13": 2
  },
  "texts": [
   "You\u2019re keeping inventory tight\u2014only 2 large calendars left\u2014so buyers will rush before they\u2019re gone. With 30+ small calendars in stock, you can offer a bundle discount to boost average order value.",
@@ -27,7 +28,8 @@
   "You nailed the effort of booking ahead\u201440 doughnuts for Wednesday is a solid order size. Since the shop only accepts in\u2011person orders on the same day, you might consider setting a clear \u201cno advance orders\u201d sign to prevent future confusion.",
   "Processing 40 orders before the final pickup works out to roughly 1.5 orders every minute, which shows a tight workflow. That speed definitely beats the typical weekend lag most small shops see.",
   "You\u2019re right about the card and photo push\u2014adding a QR code that links directly to your new shop page will let customers scan and shop instantly. It also creates a quick, trackable path for new buyers to find you when the site launches.",
-  "You\u2019ve flagged the bumper\u2011sticker as temporarily out, which signals demand and lets you plan a 48\u2011hour restock window. That short lead time can turn a missed click into a quick conversion once it\u2019s live again."
+  "You\u2019ve flagged the bumper\u2011sticker as temporarily out, which signals demand and lets you plan a 48\u2011hour restock window. That short lead time can turn a missed click into a quick conversion once it\u2019s live again.",
+  "You\u2019re right\u2014customers will sprint for a pickup when the address is that close, which can double the foot\u2011traffic in a single hour. Planning for a 10\u2011minute buffer per in\u2011person handoff keeps the line moving without bottlenecks."
  ],
  "made": [
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n3yhvsgkns2k",
@@ -36,6 +38,7 @@
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4a4oea4pb2p",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4eays63sz2t",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4grdogrp72n",
-  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4j567nzsr2p"
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4j567nzsr2p",
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4lmjtoak72p"
  ]
 }
