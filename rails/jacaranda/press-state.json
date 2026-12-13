@@ -26,9 +26,10 @@
   "work-unchained",
   "work-mechanism-audit",
   "work-the-mechanism-auditor",
-  "work-the-point-of-failure"
+  "work-the-point-of-failure",
+  "work-operatorship"
  ],
- "last_at": "2026-12-12T14:41:22.324754Z",
+ "last_at": "2026-12-13T21:20:20.927122Z",
  "log": [
   {
    "id": "method",
@@ -169,6 +170,11 @@
   {
    "id": "work-the-point-of-failure",
    "at": "2026-12-12T14:41:22.324754Z",
+   "rails": 6
+  },
+  {
+   "id": "work-operatorship",
+   "at": "2026-12-13T21:20:20.927122Z",
    "rails": 6
   }
  ]
