@@ -298,5 +298,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-custody-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "cadence",
+  "id": "work-cadence-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "Grounded Cadence",
+  "card_body": "Fact-bound content operations as a governance architecture",
+  "text": "Anyone can now emit a week of social copy. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/grounded-cadence.html",
+  "link": "https://jacaranda-labs.pages.dev/read/grounded-cadence.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-cadence-argument.png"
  }
 ]
