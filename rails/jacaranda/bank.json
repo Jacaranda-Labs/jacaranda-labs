@@ -313,5 +313,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-cadence-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "musk-mirror",
+  "id": "work-musk-mirror-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "The Musk Mirror",
+  "card_body": "How one billionaire exposed the cracks in China's innovation dream",
+  "text": "A gallery of expert predictions, set against what was actually built. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/the-musk-mirror.html",
+  "link": "https://jacaranda-labs.pages.dev/read/the-musk-mirror.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-musk-mirror-argument.png"
  }
 ]
