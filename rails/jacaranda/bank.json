@@ -328,5 +328,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-musk-mirror-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "traffic",
+  "id": "work-traffic-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "Traffic Is the New Oil",
+  "card_body": "The African digital wealth formula",
+  "text": "Six chapters on the only formula that has ever run the internet — traffic, ads, money — argued for a continent that supplies the eyeballs and keeps too little of the revenue. It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/traffic-is-the-new-oil.html",
+  "link": "https://jacaranda-labs.pages.dev/read/traffic-is-the-new-oil.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-traffic-argument.png"
  }
 ]
