@@ -13,7 +13,8 @@
   "at://did:plc:li5jiyokdjbkatsq7vbroj3k/app.bsky.feed.post/3n4wvag75yz22",
   "at://did:plc:genvcpmfy3jmed6vtyshhlti/app.bsky.feed.post/3n4z3rh6d4c25",
   "at://did:plc:oeskzjye6xqshk5r33z67g2a/app.bsky.feed.post/3n53znnm2mj2p",
-  "at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n53wnqoee22n"
+  "at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n53wnqoee22n",
+  "at://did:plc:hfby7igsfd45lp3l3zrxmlyt/app.bsky.feed.post/3n5b7rqodxg27"
  ],
  "day": {
   "2026-12-05": 1,
@@ -28,7 +29,8 @@
   "2026-12-18": 1,
   "2026-12-19": 1,
   "2026-12-20": 1,
-  "2026-12-21": 1
+  "2026-12-21": 1,
+  "2026-12-22": 1
  },
  "texts": [
   "You\u2019re keeping inventory tight\u2014only 2 large calendars left\u2014so buyers will rush before they\u2019re gone. With 30+ small calendars in stock, you can offer a bundle discount to boost average order value.",
@@ -44,7 +46,8 @@
   "You\u2019re right about the \u20ac150 cutoff on Etsy; that keeps customs paperwork down and lets you ship to the EU without IOSS. The trade\u2011off is that orders over \u20ac150 will trigger a VAT notice at delivery, so you\u2019ll need to inform buyers ahead of time.",
   "You\u2019re right that momentum drops after Christmas, and ADVO\u2019s automated email cadence of three reminders keeps 25\u202f% more repeat orders. The simple tracked follow\u2011up system also lets you see exactly how many orders close each week.",
   "You\u2019re right that a single system can streamline deposits, trade accounts and special orders. Adding a simple \u201cpending\u201d flag in the spreadsheet for each deposit lets you see at a glance which orders are still awaiting payment, avoiding double\u2011tracking.",
-  "You\u2019re right about the banner\u2019s clarity; it cuts down \u201cwhere is my order?\u201d queries by roughly 120 per week. The clear dispatch info also lets you schedule a 2\u2011hour pickup window, keeping the line moving smoothly."
+  "You\u2019re right about the banner\u2019s clarity; it cuts down \u201cwhere is my order?\u201d queries by roughly 120 per week. The clear dispatch info also lets you schedule a 2\u2011hour pickup window, keeping the line moving smoothly.",
+  "You\u2019re right that the last\u2011day push creates urgency. Adding a dedicated WhatsApp number lets you confirm each order instantly, cutting down on missed calls and streamlining pickup scheduling."
  ],
  "made": [
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n3yhvsgkns2k",
@@ -59,6 +62,7 @@
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4xbdwktrr2w",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n4zp3eppcu24",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n54aqa3g4y2s",
-  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n574fwcvbd2o"
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n574fwcvbd2o",
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5bg3akss42s"
  ]
 }
