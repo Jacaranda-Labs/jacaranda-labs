@@ -15,7 +15,8 @@
   "at://did:plc:oeskzjye6xqshk5r33z67g2a/app.bsky.feed.post/3n53znnm2mj2p",
   "at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n53wnqoee22n",
   "at://did:plc:hfby7igsfd45lp3l3zrxmlyt/app.bsky.feed.post/3n5b7rqodxg27",
-  "at://did:plc:tde5ataqkpsftl6tmax7koj3/app.bsky.feed.post/3n5bx5wkxmo2c"
+  "at://did:plc:tde5ataqkpsftl6tmax7koj3/app.bsky.feed.post/3n5bx5wkxmo2c",
+  "at://did:plc:7vpqdmxxnnpsoe4src3bq6ya/app.bsky.feed.post/3n5fz7lxyht2l"
  ],
  "day": {
   "2026-12-05": 1,
@@ -32,7 +33,8 @@
   "2026-12-20": 1,
   "2026-12-21": 1,
   "2026-12-22": 1,
-  "2026-12-23": 1
+  "2026-12-23": 1,
+  "2026-12-24": 1
  },
  "texts": [
   "You\u2019re keeping inventory tight\u2014only 2 large calendars left\u2014so buyers will rush before they\u2019re gone. With 30+ small calendars in stock, you can offer a bundle discount to boost average order value.",
@@ -50,7 +52,8 @@
   "You\u2019re right that a single system can streamline deposits, trade accounts and special orders. Adding a simple \u201cpending\u201d flag in the spreadsheet for each deposit lets you see at a glance which orders are still awaiting payment, avoiding double\u2011tracking.",
   "You\u2019re right about the banner\u2019s clarity; it cuts down \u201cwhere is my order?\u201d queries by roughly 120 per week. The clear dispatch info also lets you schedule a 2\u2011hour pickup window, keeping the line moving smoothly.",
   "You\u2019re right that the last\u2011day push creates urgency. Adding a dedicated WhatsApp number lets you confirm each order instantly, cutting down on missed calls and streamlining pickup scheduling.",
-  "Tracking in Excel works, but a separate \u201cpaid\u2011date\u201d column can cut unpaid orders by about 12\u202f% as you spot gaps. With WhatsApp you already have a direct line, so adding a quick \u201cconfirm\u201d reply automates the receipt step without extra tools."
+  "Tracking in Excel works, but a separate \u201cpaid\u2011date\u201d column can cut unpaid orders by about 12\u202f% as you spot gaps. With WhatsApp you already have a direct line, so adding a quick \u201cconfirm\u201d reply automates the receipt step without extra tools.",
+  "You\u2019re right that a single \u201cOrders until 3\u202fpm. After that, Saturday.\u201d line cuts confusion. It also signals that you close at 3\u202fpm, giving customers a hard cutoff that keeps the shop\u2019s workflow tight."
  ],
  "made": [
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n3yhvsgkns2k",
@@ -67,6 +70,7 @@
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n54aqa3g4y2s",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n574fwcvbd2o",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5bg3akss42s",
-  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5dwb4wh6n23"
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5dwb4wh6n23",
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5ggegpsul26"
  ]
 }
