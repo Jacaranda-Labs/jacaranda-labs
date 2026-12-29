@@ -82,25 +82,8 @@ def snapshot() -> dict:
                         "bank": len(bank)}
     except Exception:
         pass
-    try:                                    # the sequence, read the same way estate.py reads it
-        import importlib.util as ilu
-        spec = ilu.spec_from_file_location("outreach", REPO / "growth" / "outreach.py")
-        oc = ilu.module_from_spec(spec)
-        spec.loader.exec_module(oc)
-        ev = oc.events()
-        leads = oc.load_leads()
-        rl = oc.rails()
-        out["seq"] = {
-            "leads": len(leads),
-            "sent": sum(1 for e in ev if e.get("event") == "sent"),
-            "drafted": sum(1 for e in ev if e.get("event") == "drafted"),
-            "replied": sum(1 for e in ev if e.get("event") == "replied"),
-            "due": sum(len(oc.next_due(le)) for le in leads),
-            "sending": [k for k, v in rl.items() if v.get("can")],
-            "drafting": [k for k, v in rl.items() if not v.get("can")],
-        }
-    except Exception:
-        pass
+    # The outreach sequence was removed 2026-12-29 (no hunting, no sending).
+    out["seq"] = {"leads": 0, "sent": 0, "drafted": 0, "replied": 0, "due": 0, "sending": [], "drafting": []}
     try:
         out["offers"] = [{"name": v["name"], "from": v.get("from") or "free"}
                          for v in json.loads((REPO / "data/ventures.json").read_text())]
