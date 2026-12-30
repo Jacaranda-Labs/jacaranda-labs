@@ -1,129 +1,129 @@
 {
- "_how": "What the uptime check watches, and what 'up' means for each kind. product = a page a customer lands on: must be 200 HTML with a title. service = a worker/API: must answer, and if it exposes a health endpoint the tick must be fresh. redirect = anything 2xx/3xx.",
- "checks": [
-  {
-   "name": "STPi product",
-   "url": "https://getstpi.pages.dev/",
-   "kind": "product"
-  },
-  {
-   "name": "STPi service root",
-   "url": "https://stpi-mint.stpi-cloud.workers.dev/",
-   "kind": "service",
-   "note": "Root answered a bare JSON 404 until 2026-11-10. Once the entry page is deployed this becomes 200 HTML and the check stops warning."
-  },
-  {
-   "name": "STPi health",
-   "url": "https://stpi-mint.stpi-cloud.workers.dev/health",
-   "kind": "health",
-   "json": {
-    "ok": true,
-    "tick.age_min": 120
-   },
-   "note": "ok must be true and the last tick must be under 120 minutes old."
-  },
-  {
-   "name": "STPi owner console",
-   "url": "https://stpi-mint.stpi-cloud.workers.dev/owner",
-   "kind": "redirect",
-   "note": "401 is correct here: the console is closed until you authenticate."
-  },
-  {
-   "name": "AttestOS",
-   "url": "https://attestos-edge.proofhand.workers.dev/",
-   "kind": "product",
-   "note": "The AttestOS app worker (attestos-edge.proofhand.workers.dev). Its previous host, attestos-edge.attestos.workers.dev, went away with that Cloudflare account."
-  },
-  {
-   "name": "TightBucket",
-   "url": "https://0x.tightbucket.workers.dev/",
-   "kind": "product"
-  },
-  {
-   "name": "Tapstall",
-   "url": "https://tapstall.tapstall.workers.dev/",
-   "kind": "product",
-   "note": "Live app (store pages, press API). Previously pointed at tapstall.zlnew.workers.dev, which no longer resolves."
-  },
-  {
-   "name": "Jacaranda site",
-   "url": "https://jacaranda-labs.pages.dev/",
-   "kind": "product"
-  },
-  {
-   "name": "Jacaranda cards",
-   "url": "https://jacaranda-labs.pages.dev/assets/cards/method.png",
-   "kind": "asset"
-  },
-  {
-   "name": "DeskOS",
-   "url": "https://deskos.bidfold.workers.dev/",
-   "kind": "product",
-   "note": "The DeskOS app worker (deskos.bidfold.workers.dev). Its previous host, deskos.deskos.workers.dev, went away with that Cloudflare account."
-  },
-  {
-   "name": "Open Practice",
-   "url": "https://open-practice.open-practice.workers.dev/",
-   "kind": "product",
-   "note": "Moved off open-practice.zlnew.workers.dev (dead since 2026-11-13) to the app's own host."
-  },
-  {
-   "name": "Mechanism Audit",
-   "url": "https://mechanism-audit.whop.site/",
-   "kind": "product"
-  },
-  {
-   "name": "Operatorship",
-   "url": "https://jacaranda-labs.pages.dev/read/operatorship.html",
-   "kind": "asset",
-   "note": "First edition, 2026-11-10. A readable edition that stops answering is a dead link on the catalogue."
-  },
-  {
-   "name": "The Point of Failure",
-   "url": "https://jacaranda-labs.pages.dev/read/the-point-of-failure.html",
-   "kind": "asset"
-  },
-  {
-   "name": "Ops site (sealed)",
-   "url": "https://jacaranda-ops.pages.dev/",
-   "kind": "asset",
-   "note": "Ciphertext, but it must answer 200 \u2014 a phone that cannot load it is the whole point lost."
-  },
-  {
-   "name": "The statement page",
-   "url": "https://jacaranda-ops.pages.dev/live.html",
-   "kind": "asset"
-  },
-  {
-   "name": "Tapstall press API",
-   "url": "https://tapstall.tapstall.workers.dev/api/press/cards/wanted",
-   "kind": "service",
-   "note": "401 without a token is a pass: the route exists and refuses anonymous calls."
-  },
-  {
-   "name": "TightBucket API",
-   "url": "https://0x.tightbucket.workers.dev/api/health",
-   "kind": "health",
-   "json": {
-    "ok": true
-   }
-  },
-  {
-   "name": "AttestOS health",
-   "url": "https://attestos-edge.proofhand.workers.dev/api/health",
-   "kind": "health",
-   "json": {
-    "ok": true
-   },
-   "note": "The app, not the marketing mirror: whop.site answers 200 HTML for every path, so it can never prove an API is alive."
-  },
-  {
-   "name": "DeskOS health",
-   "url": "https://deskos.bidfold.workers.dev/health",
-   "kind": "health",
-   "json": {
-    "ok": true
-   }
-  }
- ]
+  "_how": "What the uptime check watches, and what 'up' means for each kind. product = a page a customer lands on: must be 200 HTML with a title. service = a worker/API: must answer, and if it exposes a health endpoint the tick must be fresh. redirect = anything 2xx/3xx.",
+  "checks": [
+    {
+      "name": "STPi product",
+      "url": "https://getstpi.pages.dev/",
+      "kind": "product"
+    },
+    {
+      "name": "STPi service root",
+      "url": "https://stpi-mint.stpi-cloud.workers.dev/",
+      "kind": "service",
+      "note": "Root answered a bare JSON 404 until 2026-11-10. Once the entry page is deployed this becomes 200 HTML and the check stops warning."
+    },
+    {
+      "name": "STPi health",
+      "url": "https://stpi-mint.stpi-cloud.workers.dev/health",
+      "kind": "health",
+      "json": {
+        "ok": true,
+        "tick.age_min": 120
+      },
+      "note": "ok must be true and the last tick must be under 120 minutes old."
+    },
+    {
+      "name": "STPi owner console",
+      "url": "https://stpi-mint.stpi-cloud.workers.dev/owner",
+      "kind": "redirect",
+      "note": "401 is correct here: the console is closed until you authenticate."
+    },
+    {
+      "name": "AttestOS",
+      "url": "https://attestos-edge.proofhand.workers.dev/",
+      "kind": "product",
+      "note": "The AttestOS app worker (attestos-edge.proofhand.workers.dev). Its previous host, attestos-edge.attestos.workers.dev, went away with that Cloudflare account."
+    },
+    {
+      "name": "TightBucket",
+      "url": "https://0x.tightbucket.workers.dev/",
+      "kind": "product"
+    },
+    {
+      "name": "Tapstall",
+      "url": "https://tapstall.tapstall.workers.dev/",
+      "kind": "product",
+      "note": "Live app (store pages, press API). Previously pointed at tapstall.zlnew.workers.dev, which no longer resolves."
+    },
+    {
+      "name": "Jacaranda site",
+      "url": "https://jacaranda-labs.pages.dev/",
+      "kind": "product"
+    },
+    {
+      "name": "Jacaranda cards",
+      "url": "https://jacaranda-labs.pages.dev/assets/cards/method.png",
+      "kind": "asset"
+    },
+    {
+      "name": "DeskOS",
+      "url": "https://deskos.bidfold.workers.dev/",
+      "kind": "product",
+      "note": "The DeskOS app worker (deskos.bidfold.workers.dev). Its previous host, deskos.deskos.workers.dev, went away with that Cloudflare account."
+    },
+    {
+      "name": "Open Practice",
+      "url": "https://open-practice.open-practice.workers.dev/",
+      "kind": "product",
+      "note": "Moved off open-practice.zlnew.workers.dev (dead since 2026-11-13) to the app's own host."
+    },
+    {
+      "name": "Mechanism Audit",
+      "url": "https://jacaranda-labs.pages.dev/read/mechanism-audit.html",
+      "kind": "product"
+    },
+    {
+      "name": "Operatorship",
+      "url": "https://jacaranda-labs.pages.dev/read/operatorship.html",
+      "kind": "asset",
+      "note": "First edition, 2026-11-10. A readable edition that stops answering is a dead link on the catalogue."
+    },
+    {
+      "name": "The Point of Failure",
+      "url": "https://jacaranda-labs.pages.dev/read/the-point-of-failure.html",
+      "kind": "asset"
+    },
+    {
+      "name": "Ops site (sealed)",
+      "url": "https://jacaranda-ops.pages.dev/",
+      "kind": "asset",
+      "note": "Ciphertext, but it must answer 200 — a phone that cannot load it is the whole point lost."
+    },
+    {
+      "name": "The statement page",
+      "url": "https://jacaranda-ops.pages.dev/live.html",
+      "kind": "asset"
+    },
+    {
+      "name": "Tapstall press API",
+      "url": "https://tapstall.tapstall.workers.dev/api/press/cards/wanted",
+      "kind": "service",
+      "note": "401 without a token is a pass: the route exists and refuses anonymous calls."
+    },
+    {
+      "name": "TightBucket API",
+      "url": "https://0x.tightbucket.workers.dev/api/health",
+      "kind": "health",
+      "json": {
+        "ok": true
+      }
+    },
+    {
+      "name": "AttestOS health",
+      "url": "https://attestos-edge.proofhand.workers.dev/api/health",
+      "kind": "health",
+      "json": {
+        "ok": true
+      },
+      "note": "The app, not the marketing mirror: whop.site answers 200 HTML for every path, so it can never prove an API is alive."
+    },
+    {
+      "name": "DeskOS health",
+      "url": "https://deskos.bidfold.workers.dev/health",
+      "kind": "health",
+      "json": {
+        "ok": true
+      }
+    }
+  ]
 }
