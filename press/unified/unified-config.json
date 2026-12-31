@@ -2,7 +2,7 @@
  "slug": "jacaranda",
  "press_enabled": true,
  "engage_enabled": true,
- "queue_live": false,
+ "queue_live": true,
  "press_cadence_hours": 30,
  "engage_max_day": 6,
  "engage_min_gap_min": 90,
@@ -16,5 +16,6 @@
  "hashtags": [],
  "secret_prefixes": [
   "JACARANDA"
- ]
+ ],
+ "repo": "Jacaranda-Labs/jacaranda-labs"
 }
