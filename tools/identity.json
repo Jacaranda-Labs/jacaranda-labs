@@ -160,7 +160,9 @@
       "brand_hosts": [
         "deskos.bidfold.workers.dev",
         "deskos.whop.site"
-      ]
+      ],
+      "ratio_exempt": true,
+      "ratio_exempt_reason": "Tender-deadline alert lane: every digest links to its own Bidfold door (deskos.bidfold.workers.dev/tenders/<country>) by design — promo by definition, not a voice rail. Rule 1 (images) still enforced."
     },
     {
       "key": "tightbucket-nostr",

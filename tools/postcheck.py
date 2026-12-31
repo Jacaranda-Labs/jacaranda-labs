@@ -323,10 +323,12 @@ def judge(ident: dict, posts: list[Post], window: int = WINDOW) -> Verdict:
         v.problems.append(f"{len(bare)} of {len(posts)} posts carry no image "
                           f"(most recent: {bare[0].at} {bare[0].url or '(no url)'})")
 
-    # rule 2 — value outnumbers promo at least 2:1.
+    # rule 2 — value outnumbers promo at least 2:1. Identities flagged ratio_exempt in
+    # identity.json skip this rule (e.g. a data-alert lane that links to its own door on every
+    # post by design: promo by definition, not a voice rail). Rule 1 (images) still applies.
     # Not judged on a two-post window: 1 value + 1 promo is a 1:1 ratio that says nothing, and a
     # press that posted twice today should not be called a failure for it.
-    if len(posts) >= 3 and v.promo and (v.value / v.promo) < MIN_RATIO:
+    if not ident.get("ratio_exempt") and len(posts) >= 3 and v.promo and (v.value / v.promo) < MIN_RATIO:
         v.problems.append(f"value:promo is {v.value}:{v.promo} over the last {len(posts)} posts, "
                           f"needs at least {int(MIN_RATIO)}:1")
     # a run of promos is a violation even if the window average looks fine
@@ -334,7 +336,7 @@ def judge(ident: dict, posts: list[Post], window: int = WINDOW) -> Verdict:
     for p in reversed(posts):
         run = run + 1 if p.kind == "promo" else 0
         best = max(best, run)
-    if best >= 3:
+    if best >= 3 and not ident.get("ratio_exempt"):
         v.problems.append(f"{best} promo posts in a row")
     return v
 
