@@ -13,5 +13,8 @@
   "It builds and runs a small portfolio of products, each publishing its prices and fact file.",
   "Every product keeps one page per question, answered plainly."
  ],
- "hashtags": []
+ "hashtags": [],
+ "secret_prefixes": [
+  "JACARANDA"
+ ]
 }
