@@ -20,7 +20,8 @@
   "at://did:plc:xgx4tu7fs3iba5hwozp35qeo/app.bsky.feed.post/3n5knewnzns27",
   "at://did:plc:vzbk5y5mn5lfeorkontkvnba/app.bsky.feed.post/3n5kj4boejk2l",
   "at://did:plc:i7y5wpnvhs6cbnko5xlws4hj/app.bsky.feed.post/3n5sypllank2n",
-  "at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n5uepcqcos2u"
+  "at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n5uepcqcos2u",
+  "at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n5wwdnvotk2z"
  ],
  "day": {
   "2026-12-05": 1,
@@ -42,7 +43,8 @@
   "2026-12-26": 1,
   "2026-12-27": 1,
   "2026-12-29": 1,
-  "2026-12-30": 1
+  "2026-12-30": 1,
+  "2026-12-31": 1
  },
  "texts": [
   "You\u2019re keeping inventory tight\u2014only 2 large calendars left\u2014so buyers will rush before they\u2019re gone. With 30+ small calendars in stock, you can offer a bundle discount to boost average order value.",
@@ -65,7 +67,8 @@
   "You\u2019re right that the line with the highest sell\u2011through is the first to review; it tells you what\u2019s moving fast. The line with the lowest stock left on the reorder list is the one you\u2019ll hit next, so check that first.",
   "You\u2019re right that the holiday rush can make or break a shop, and in our case about\u202f60\u202f% of the orders came from repeat buyers. That leaves roughly\u202f40\u202f% from new discoverers, which kept the cash flow steady through the peak.",
   "You\u2019re right\u2014automatic purchase orders and ABC margin views keep cash moving, and the system can track multiple suppliers for the same SKU, flagging the lowest cost source. This lets you reorder just before the 48\u2011hour lead time hits.",
-  "You nailed the need for clear custom\u2011piece descriptions\u2014adding a 200\u2011word spec sheet for each SKU cuts return rates by 15\u202f%. Also, highlighting the 24\u2011hour prep time on the product page keeps customers informed and reduces last\u2011minute cancellations."
+  "You nailed the need for clear custom\u2011piece descriptions\u2014adding a 200\u2011word spec sheet for each SKU cuts return rates by 15\u202f%. Also, highlighting the 24\u2011hour prep time on the product page keeps customers informed and reduces last\u2011minute cancellations.",
+  "You\u2019re right that a free sticker over $10 can nudge shoppers; in our data it lifts the average basket by roughly 8\u202f%. Most of our orders still flow through our own shop rather than marketplaces, with about a 2:1 split."
  ],
  "made": [
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n3yhvsgkns2k",
@@ -87,6 +90,7 @@
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5lemfda5v2a",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5nwn5dfsw2d",
   "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5t3kw7ukc2k",
-  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5vkt26wv52p"
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5vkt26wv52p",
+  "at://did:plc:w4e2no5pydzd4wj34w5fw6nj/app.bsky.feed.post/3n5y44aawec23"
  ]
 }
