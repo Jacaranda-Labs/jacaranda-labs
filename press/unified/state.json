@@ -2,5 +2,23 @@
  "press_pointer": 1,
  "buffer_channels": {
   "pinterest": "6af1b66862b70b94b0ceb792"
- }
+ },
+ "interact_done": {
+  "bluesky:reply:at://did:plc:btodyp4nra7atzbowcbbgy7o/app.bsky.feed.post/3n5vkuo2bac2r": "2026-12-31T21:43:57Z",
+  "bluesky:reply:at://did:plc:vzbk5y5mn5lfeorkontkvnba/app.bsky.feed.post/3n5qk34fbrs2l": "2026-12-31T21:43:58Z",
+  "bluesky:followback:did:plc:vv6fjwudexvdaqsxy63jfvkw": "2026-12-31T21:43:58Z",
+  "bluesky:reply:at://did:plc:adf6lqz2xdw44a2gx465du5z/app.bsky.feed.post/3n57ryxgq3c2z": "2026-12-31T21:43:59Z",
+  "bluesky:reply:at://did:plc:oeskzjye6xqshk5r33z67g2a/app.bsky.feed.post/3n54mady5j32w": "2026-12-31T21:43:59Z",
+  "bluesky:followback:did:plc:44h6zmmeraw6kgx45nvvtvqp": "2026-12-31T21:43:59Z",
+  "bluesky:followback:did:plc:fm56jjlv43fh5zbu2wdh4pzb": "2026-12-31T21:44:00Z",
+  "bluesky:followback:did:plc:7qwr2lkzn5oxx4drhx4cdedx": "2026-12-31T21:44:00Z",
+  "bluesky:followback:did:plc:umtvfaohu55lzk3id6dlj2iy": "2026-12-31T21:44:00Z",
+  "nostr:reply:4ace8006bd3c3ac5a40e7f98c9fbd90944cb52a7ca0f9952f752633d373bf4ff": "2026-12-31T21:44:05Z",
+  "nostr:reply:cb891b04484a0ac85604e10ecb9b76a4931c5ea877f129035959a58f358760d7": "2026-12-31T21:44:06Z",
+  "nostr:reply:2943efb4eb82ef50fc146bb057294fc25055a2d3a829f6a1e941aa9d713ae9a7": "2026-12-31T21:44:07Z",
+  "bluesky:comment:at://did:plc:2q7ylne7h7jywyu5wtm3diga/app.bsky.feed.post/3n5ylo5m3yk2l": "2026-12-31T21:44:09Z",
+  "bluesky:comment:at://did:plc:3nheyt2tl24moepwbupsimr3/app.bsky.feed.post/3n5yl6jndzs2d": "2026-12-31T21:44:10Z",
+  "bluesky:comment:at://did:plc:tfsefp5skxsk2s53jz55juv2/app.bsky.feed.post/3n5yeork7os23": "2026-12-31T21:44:10Z"
+ },
+ "interact_attempts": {}
 }
