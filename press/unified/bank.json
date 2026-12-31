@@ -1,0 +1,151 @@
+{
+ "posts": {
+  "auto-00": {
+   "id": "auto-00",
+   "text": "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-01": {
+   "id": "auto-01",
+   "text": "It builds and runs a small portfolio of products, each publishing its prices and fact file. If that sounds familiar, you're not alone.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-02": {
+   "id": "auto-02",
+   "text": "A small thing that makes a big difference: every product keeps one page per question, answered plainly.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-03": {
+   "id": "auto-03",
+   "text": "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe. Small change, daily relief.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-04": {
+   "id": "auto-04",
+   "text": "It builds and runs a small portfolio of products, each publishing its prices and fact file. It quietly does the heavy lifting in the background.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-05": {
+   "id": "auto-05",
+   "text": "Every product keeps one page per question, answered plainly. Worth saying out loud, because busy weeks hide it.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-06": {
+   "id": "auto-06",
+   "text": "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-07": {
+   "id": "auto-07",
+   "text": "It builds and runs a small portfolio of products, each publishing its prices and fact file. If that sounds familiar, you're not alone.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-08": {
+   "id": "auto-08",
+   "text": "A small thing that makes a big difference: every product keeps one page per question, answered plainly.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-09": {
+   "id": "auto-09",
+   "text": "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe. Small change, daily relief.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-10": {
+   "id": "auto-10",
+   "text": "It builds and runs a small portfolio of products, each publishing its prices and fact file. It quietly does the heavy lifting in the background.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-11": {
+   "id": "auto-11",
+   "text": "Every product keeps one page per question, answered plainly. Worth saying out loud, because busy weeks hide it.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-12": {
+   "id": "auto-12",
+   "text": "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-13": {
+   "id": "auto-13",
+   "text": "It builds and runs a small portfolio of products, each publishing its prices and fact file. If that sounds familiar, you're not alone.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-14": {
+   "id": "auto-14",
+   "text": "A small thing that makes a big difference: every product keeps one page per question, answered plainly.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-15": {
+   "id": "auto-15",
+   "text": "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe. Small change, daily relief.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-16": {
+   "id": "auto-16",
+   "text": "It builds and runs a small portfolio of products, each publishing its prices and fact file. It quietly does the heavy lifting in the background.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-17": {
+   "id": "auto-17",
+   "text": "Every product keeps one page per question, answered plainly. Worth saying out loud, because busy weeks hide it.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  }
+ },
+ "rotation": [
+  "auto-00",
+  "auto-01",
+  "auto-02",
+  "auto-03",
+  "auto-04",
+  "auto-05",
+  "auto-06",
+  "auto-07",
+  "auto-08",
+  "auto-09",
+  "auto-10",
+  "auto-11",
+  "auto-12",
+  "auto-13",
+  "auto-14",
+  "auto-15",
+  "auto-16",
+  "auto-17"
+ ],
+ "start_index": 0
+}
