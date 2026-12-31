@@ -1,0 +1,17 @@
+{
+ "slug": "jacaranda",
+ "press_enabled": false,
+ "engage_enabled": true,
+ "queue_live": false,
+ "press_cadence_hours": 30,
+ "engage_max_day": 6,
+ "engage_min_gap_min": 90,
+ "pixelfed_instance": "pixelfed.social",
+ "engage_card_url": "",
+ "facts": [
+  "Jacaranda Labs is a software venture studio based in Harare, Zimbabwe.",
+  "It builds and runs a small portfolio of products, each publishing its prices and fact file.",
+  "Every product keeps one page per question, answered plainly."
+ ],
+ "hashtags": []
+}
