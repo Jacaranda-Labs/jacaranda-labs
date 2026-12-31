@@ -18,7 +18,9 @@
   "nostr:reply:2943efb4eb82ef50fc146bb057294fc25055a2d3a829f6a1e941aa9d713ae9a7": "2026-12-31T21:44:07Z",
   "bluesky:comment:at://did:plc:2q7ylne7h7jywyu5wtm3diga/app.bsky.feed.post/3n5ylo5m3yk2l": "2026-12-31T21:44:09Z",
   "bluesky:comment:at://did:plc:3nheyt2tl24moepwbupsimr3/app.bsky.feed.post/3n5yl6jndzs2d": "2026-12-31T21:44:10Z",
-  "bluesky:comment:at://did:plc:tfsefp5skxsk2s53jz55juv2/app.bsky.feed.post/3n5yeork7os23": "2026-12-31T21:44:10Z"
+  "bluesky:comment:at://did:plc:tfsefp5skxsk2s53jz55juv2/app.bsky.feed.post/3n5yeork7os23": "2026-12-31T21:44:10Z",
+  "github:comment:https://github.com/Jacaranda-Labs/jacaranda-labs/pull/2": "2026-12-31T22:03:08Z",
+  "github:comment:https://github.com/Jacaranda-Labs/jacaranda-labs/pull/1": "2026-12-31T22:03:08Z"
  },
  "interact_attempts": {}
 }
