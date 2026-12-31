@@ -28,9 +28,10 @@
   "work-the-mechanism-auditor",
   "work-the-point-of-failure",
   "work-operatorship",
-  "work-sovereign-micro-enterprise-argument"
+  "work-sovereign-micro-enterprise-argument",
+  "work-ledger-argument"
  ],
- "last_at": "2026-12-15T07:33:35.147634Z",
+ "last_at": "2026-12-31T01:39:03.834148Z",
  "log": [
   {
    "id": "method",
@@ -181,6 +182,11 @@
   {
    "id": "work-sovereign-micro-enterprise-argument",
    "at": "2026-12-15T07:33:35.147634Z",
+   "rails": 6
+  },
+  {
+   "id": "work-ledger-argument",
+   "at": "2026-12-31T01:39:03.834148Z",
    "rails": 6
   }
  ]
