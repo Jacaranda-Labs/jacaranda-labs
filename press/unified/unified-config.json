@@ -17,5 +17,6 @@
  "secret_prefixes": [
   "JACARANDA"
  ],
- "repo": "Jacaranda-Labs/jacaranda-labs"
+ "repo": "Jacaranda-Labs/jacaranda-labs",
+ "repo_public": true
 }
