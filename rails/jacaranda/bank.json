@@ -343,5 +343,20 @@
    "smallbusiness"
   ],
   "card": "https://jacaranda-labs.pages.dev/assets/cards/work-traffic-argument.png"
+ },
+ {
+  "kind": "value",
+  "work": "pinterest",
+  "id": "work-pinterest-argument",
+  "kicker": "THE ARGUMENT",
+  "headline": "Pinterest Goldmine",
+  "card_body": "The traffic source nobody told you about",
+  "text": "A complete operating manual for one under-used traffic channel: the psychology of the scroll-stop, a pin factory run from Canva on a phone, the search optimisation playbook It is free to read.\n\nhttps://jacaranda-labs.pages.dev/read/pinterest-goldmine.html",
+  "link": "https://jacaranda-labs.pages.dev/read/pinterest-goldmine.html",
+  "tags": [
+   "writing",
+   "smallbusiness"
+  ],
+  "card": "https://jacaranda-labs.pages.dev/assets/cards/work-pinterest-argument.png"
  }
 ]
